@@ -26,6 +26,10 @@ Open this checkout in Codex and invoke `$sketchboard-slides`. Give it the subjec
 
 The skill researches the topic, drafts editable Excalidraw scenes, animates them with Excalimate, and submits a browser preview. Revisions can return to any earlier stage. Explicit approval of that revision unlocks PowerPoint export and desktop playback checks.
 
+## Sketch reference
+
+Open the [three-slide duplicate order lesson (v6)](examples/duplicate-orders/revisions/v6/review.html) locally to see the default sketch treatment and hear the recorded pen sound. Rebuild a new revision with `node examples/fabric/build-review.mjs v7 duplicate-orders`.
+
 ## Examples
 
 | Example | Preview and sources | Verified |

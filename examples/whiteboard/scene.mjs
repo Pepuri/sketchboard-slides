@@ -241,3 +241,10 @@ write('주문 한 번',2320,586,3.8,27650,teal,[],'final-title');
 export function addLessonTitle() {
   write('멱등성 키', 2460, 105, 3.55, 0, teal, [], 'key-definition');
 }
+
+// Reuse the board illustrations in independent, paginated lessons.
+export function illustrate(kind, ...args) {
+  const start = marks.length;
+  ({customer,phone,server,receipt,coffee,write})[kind](...args);
+  return marks.splice(start);
+}
