@@ -1,0 +1,28 @@
+{
+  "revision": "v5",
+  "inputs": {
+    "animation/01.excanim": "9dea3a88d72efea797c789918bc7eca85dfed4ff372d5c98d11b3b63ebf3e626",
+    "animation/02.excanim": "226d34968c9fc83dc344a9bc8814cc6b1a2a14bcdabc04752fac46ec57d6b2ba",
+    "animation/03.excanim": "23c54f01c671aba5649aef7ad3521df9d8fe0b6172640c8afeb78daa0e90c5e6",
+    "animation/04.excanim": "af870a439eb6408a0edd8955c9edd6b933d36b8ee5a93da3e6912b846e24341d",
+    "animation/05.excanim": "5c3dfd63ef429ada7afb53d67ef13953e2424d14568bc2a1eda394dd6e9ced08",
+    "animations.json": "edb167b551751cc62c1b43e791290d8359b985495d135e78f5203815b83f1687",
+    "notes/01.md": "90a520c374c3e837237733aa60a69a418d09b8c0133ef2ae460a4056dab16593",
+    "notes/02.md": "738377f588959ce82eb28fc28289f3e92f4a74886d9c0ad6e2118e17f2c13029",
+    "notes/03.md": "0751fbdb394d2aaa8f7575cb089692a09ccfa08b0713ecef904a824f1f5deb3f",
+    "notes/04.md": "daf48d599824c178bbfc6eb89384d41ec61416963b7752ee3c7f9dd7144faffb",
+    "notes/05.md": "f958273cd3908b6d30505b0d62af26d5c77e0bc4289c98b2945bdc297432f240",
+    "review.html": "fc9eb7cc9cdd21cd0e049e6fb512ac1a725228c5982cff76c65b6c48036c1ac6",
+    "scenes/01.excalidraw": "9a24c9669145c7744ceb57abaa7b8ef864afe1ef6f1ebad7cce340abeb99416c",
+    "scenes/02.excalidraw": "73821eec117725ce1243b458dde3e8f2721bd0971dfdece76f35812078662a11",
+    "scenes/03.excalidraw": "79f9ae24fe5ec7ac6cce7ed431e5fc4430f987bcfd38d72178c2c956771a07cf",
+    "scenes/04.excalidraw": "5d9cc030676516d999156d140e8ef68d18bab041f972c03bccfd754c017fe238",
+    "scenes/05.excalidraw": "21652de38d17395ab736bdcf395c9d3ea5fd9626d4d1f0ddda4715d1e4fbc10b",
+    "svg_output/01.svg": "76b2592eec3d800507b06b773db82986a7eb554c44cc42062b80c56f08cc97f4",
+    "svg_output/02.svg": "190eaa41ed6ee50a1b1a6ec6a1c5aa463840b1efff971867fc765af19da00c77",
+    "svg_output/03.svg": "fcf74f7893734e235bab7f26dbf620ee4f70756cabd1690e7ea1a0a604b07bd4",
+    "svg_output/04.svg": "885c4e9a907b83cf796235c3e3017b229418d49d945ce8a87c11a93342fc4225",
+    "svg_output/05.svg": "139ec90f1e8dc3ca9fcf4b1a5306229a42a775c9b0f726aaa89efbe37e85e156"
+  },
+  "digest": "b97122509f92212c11a51264041dc3df3b6bad88d02c056ec08983e3d0051b23"
+}

@@ -1,0 +1,6 @@
+.tools/
+__pycache__/
+approval.json
+release/
+.env
+.env.*

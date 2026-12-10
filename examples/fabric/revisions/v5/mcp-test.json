@@ -1,0 +1,50 @@
+{
+  "tools": 35,
+  "results": [
+    {
+      "slide": "01",
+      "elements": 19,
+      "fps": 30,
+      "durationMs": 6500,
+      "tracks": 18,
+      "frames": 196,
+      "cameraMotion": false
+    },
+    {
+      "slide": "02",
+      "elements": 20,
+      "fps": 30,
+      "durationMs": 6500,
+      "tracks": 19,
+      "frames": 196,
+      "cameraMotion": false
+    },
+    {
+      "slide": "03",
+      "elements": 28,
+      "fps": 30,
+      "durationMs": 6500,
+      "tracks": 27,
+      "frames": 196,
+      "cameraMotion": true
+    },
+    {
+      "slide": "04",
+      "elements": 19,
+      "fps": 30,
+      "durationMs": 6500,
+      "tracks": 18,
+      "frames": 196,
+      "cameraMotion": true
+    },
+    {
+      "slide": "05",
+      "elements": 22,
+      "fps": 30,
+      "durationMs": 6500,
+      "tracks": 21,
+      "frames": 196,
+      "cameraMotion": false
+    }
+  ]
+}

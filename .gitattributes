@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# Review manifests match the exact file bytes on all platforms.
+examples/**/revisions/** -text
+examples/**/review-manifest.json text eol=lf

@@ -1,0 +1,1300 @@
+{
+  "version": "2.0.0",
+  "metadata": {
+    "id": "ojdLvZFP6u1r010sDZOf3",
+    "name": "Lakehouse의 Files와 Tables",
+    "createdAt": "2026-12-10T12:43:22.971Z",
+    "updatedAt": "2026-12-10T12:43:23.327Z"
+  },
+  "scene": {
+    "elements": [
+      {
+        "id": "02-1",
+        "type": "text",
+        "angle": 0,
+        "strokeColor": "#087d76",
+        "backgroundColor": "transparent",
+        "fillStyle": "solid",
+        "strokeWidth": 2,
+        "strokeStyle": "solid",
+        "roughness": 0,
+        "groupIds": [],
+        "frameId": null,
+        "index": "a0",
+        "roundness": null,
+        "boundElements": null,
+        "updated": 1796906603292,
+        "link": null,
+        "locked": false,
+        "isDeleted": false,
+        "fontSize": 18,
+        "fontFamily": 2,
+        "textAlign": "left",
+        "verticalAlign": "top",
+        "lineHeight": 1.25,
+        "baseline": 0,
+        "containerId": null,
+        "originalText": "MICROSOFT FABRIC  /  저장 구조",
+        "autoResize": true,
+        "x": 65,
+        "y": 47,
+        "width": 1160,
+        "height": 22.5,
+        "seed": 12345,
+        "text": "MICROSOFT FABRIC  /  저장 구조",
+        "customData": {
+          "bold": true
+        },
+        "opacity": 100,
+        "version": 1,
+        "versionNonce": 73822667
+      },
+      {
+        "id": "02-2",
+        "type": "text",
+        "angle": 0,
+        "strokeColor": "#173044",
+        "backgroundColor": "transparent",
+        "fillStyle": "solid",
+        "strokeWidth": 2,
+        "strokeStyle": "solid",
+        "roughness": 0,
+        "groupIds": [],
+        "frameId": null,
+        "index": "a1",
+        "roundness": null,
+        "boundElements": null,
+        "updated": 1796906603292,
+        "link": null,
+        "locked": false,
+        "isDeleted": false,
+        "fontSize": 47,
+        "fontFamily": 2,
+        "textAlign": "left",
+        "verticalAlign": "top",
+        "lineHeight": 1.25,
+        "baseline": 0,
+        "containerId": null,
+        "originalText": "Lakehouse의 Files와 Tables",
+        "autoResize": true,
+        "x": 65,
+        "y": 85,
+        "width": 1160,
+        "height": 58.75,
+        "seed": 13302,
+        "text": "Lakehouse의 Files와 Tables",
+        "customData": {
+          "bold": true
+        },
+        "opacity": 100,
+        "version": 1,
+        "versionNonce": 2114283019
+      },
+      {
+        "id": "02-3",
+        "type": "text",
+        "angle": 0,
+        "strokeColor": "#455d6c",
+        "backgroundColor": "transparent",
+        "fillStyle": "solid",
+        "strokeWidth": 2,
+        "strokeStyle": "solid",
+        "roughness": 0,
+        "groupIds": [],
+        "frameId": null,
+        "index": "a2",
+        "roundness": null,
+        "boundElements": null,
+        "updated": 1796906603292,
+        "link": null,
+        "locked": false,
+        "isDeleted": false,
+        "fontSize": 24,
+        "fontFamily": 2,
+        "textAlign": "left",
+        "verticalAlign": "top",
+        "lineHeight": 1.25,
+        "baseline": 0,
+        "containerId": null,
+        "originalText": "Workspace에 만든 Lakehouse의 파일과 테이블은 OneLake에 저장됩니다.",
+        "autoResize": true,
+        "x": 66,
+        "y": 155,
+        "width": 1160,
+        "height": 30,
+        "seed": 14259,
+        "text": "Workspace에 만든 Lakehouse의 파일과 테이블은 OneLake에 저장됩니다.",
+        "customData": {
+          "bold": false
+        },
+        "opacity": 100,
+        "version": 1,
+        "versionNonce": 244447721
+      },
+      {
+        "id": "02-4",
+        "type": "line",
+        "angle": 0,
+        "strokeColor": "#087d76",
+        "backgroundColor": "transparent",
+        "fillStyle": "solid",
+        "strokeWidth": 3,
+        "strokeStyle": "solid",
+        "roughness": 1,
+        "groupIds": [],
+        "frameId": null,
+        "index": "a3",
+        "roundness": null,
+        "boundElements": null,
+        "updated": 1796906603292,
+        "link": null,
+        "locked": false,
+        "isDeleted": false,
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            1145,
+            0
+          ]
+        ],
+        "startBinding": null,
+        "endBinding": null,
+        "startArrowhead": null,
+        "endArrowhead": null,
+        "lastCommittedPoint": null,
+        "x": 67,
+        "y": 210,
+        "width": 1145,
+        "height": 0,
+        "seed": 15216,
+        "opacity": 100,
+        "version": 1,
+        "versionNonce": 1528266326
+      },
+      {
+        "id": "02-5",
+        "type": "rectangle",
+        "angle": 0,
+        "strokeColor": "#087d76",
+        "backgroundColor": "#e2f5ee",
+        "fillStyle": "solid",
+        "strokeWidth": 3,
+        "strokeStyle": "solid",
+        "roughness": 1,
+        "groupIds": [],
+        "frameId": null,
+        "index": "a4",
+        "roundness": null,
+        "boundElements": null,
+        "updated": 1796906603292,
+        "link": null,
+        "locked": false,
+        "isDeleted": false,
+        "x": 78,
+        "y": 258,
+        "width": 397,
+        "height": 112,
+        "seed": 16173,
+        "opacity": 100,
+        "version": 1,
+        "versionNonce": 353579649
+      },
+      {
+        "id": "02-6",
+        "type": "text",
+        "angle": 0,
+        "strokeColor": "#087d76",
+        "backgroundColor": "transparent",
+        "fillStyle": "solid",
+        "strokeWidth": 2,
+        "strokeStyle": "solid",
+        "roughness": 0,
+        "groupIds": [],
+        "frameId": null,
+        "index": "a5",
+        "roundness": null,
+        "boundElements": null,
+        "updated": 1796906603292,
+        "link": null,
+        "locked": false,
+        "isDeleted": false,
+        "fontSize": 29,
+        "fontFamily": 2,
+        "textAlign": "left",
+        "verticalAlign": "top",
+        "lineHeight": 1.25,
+        "baseline": 0,
+        "containerId": null,
+        "originalText": "Workspace / Lakehouse",
+        "autoResize": true,
+        "x": 100,
+        "y": 275,
+        "width": 1146,
+        "height": 36.25,
+        "seed": 17130,
+        "text": "Workspace / Lakehouse",
+        "customData": {
+          "bold": true
+        },
+        "opacity": 100,
+        "version": 1,
+        "versionNonce": 765075398
+      },
+      {
+        "id": "02-7",
+        "type": "text",
+        "angle": 0,
+        "strokeColor": "#173044",
+        "backgroundColor": "transparent",
+        "fillStyle": "solid",
+        "strokeWidth": 2,
+        "strokeStyle": "solid",
+        "roughness": 0,
+        "groupIds": [],
+        "frameId": null,
+        "index": "a6",
+        "roundness": null,
+        "boundElements": null,
+        "updated": 1796906603292,
+        "link": null,
+        "locked": false,
+        "isDeleted": false,
+        "fontSize": 22,
+        "fontFamily": 2,
+        "textAlign": "left",
+        "verticalAlign": "top",
+        "lineHeight": 1.25,
+        "baseline": 0,
+        "containerId": null,
+        "originalText": "예제 항목  Sales.Lakehouse",
+        "autoResize": true,
+        "x": 100,
+        "y": 322,
+        "width": 1146,
+        "height": 27.5,
+        "seed": 18087,
+        "text": "예제 항목  Sales.Lakehouse",
+        "customData": {
+          "bold": false
+        },
+        "opacity": 100,
+        "version": 1,
+        "versionNonce": 53025655
+      },
+      {
+        "id": "02-8",
+        "type": "arrow",
+        "angle": 0,
+        "strokeColor": "#087d76",
+        "backgroundColor": "transparent",
+        "fillStyle": "solid",
+        "strokeWidth": 3,
+        "strokeStyle": "solid",
+        "roughness": 1,
+        "groupIds": [],
+        "frameId": null,
+        "index": "a7",
+        "roundness": null,
+        "boundElements": null,
+        "updated": 1796906603292,
+        "link": null,
+        "locked": false,
+        "isDeleted": false,
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            55
+          ]
+        ],
+        "startBinding": null,
+        "endBinding": null,
+        "startArrowhead": null,
+        "endArrowhead": "arrow",
+        "lastCommittedPoint": null,
+        "x": 280,
+        "y": 379,
+        "width": 0,
+        "height": 55,
+        "seed": 19044,
+        "opacity": 100,
+        "version": 1,
+        "versionNonce": 2128426143
+      },
+      {
+        "id": "02-9",
+        "type": "line",
+        "angle": 0,
+        "strokeColor": "#087d76",
+        "backgroundColor": "transparent",
+        "fillStyle": "solid",
+        "strokeWidth": 3,
+        "strokeStyle": "solid",
+        "roughness": 1,
+        "groupIds": [],
+        "frameId": null,
+        "index": "a8",
+        "roundness": null,
+        "boundElements": null,
+        "updated": 1796906603292,
+        "link": null,
+        "locked": false,
+        "isDeleted": false,
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            315,
+            0
+          ]
+        ],
+        "startBinding": null,
+        "endBinding": null,
+        "startArrowhead": null,
+        "endArrowhead": null,
+        "lastCommittedPoint": null,
+        "x": 474,
+        "y": 315,
+        "width": 315,
+        "height": 0,
+        "seed": 20001,
+        "opacity": 100,
+        "version": 1,
+        "versionNonce": 1899271704
+      },
+      {
+        "id": "02-10",
+        "type": "arrow",
+        "angle": 0,
+        "strokeColor": "#087d76",
+        "backgroundColor": "transparent",
+        "fillStyle": "solid",
+        "strokeWidth": 3,
+        "strokeStyle": "solid",
+        "roughness": 1,
+        "groupIds": [],
+        "frameId": null,
+        "index": "a9",
+        "roundness": null,
+        "boundElements": null,
+        "updated": 1796906603292,
+        "link": null,
+        "locked": false,
+        "isDeleted": false,
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            119
+          ]
+        ],
+        "startBinding": null,
+        "endBinding": null,
+        "startArrowhead": null,
+        "endArrowhead": "arrow",
+        "lastCommittedPoint": null,
+        "x": 789,
+        "y": 315,
+        "width": 0,
+        "height": 119,
+        "seed": 20958,
+        "opacity": 100,
+        "version": 1,
+        "versionNonce": 1340711807
+      },
+      {
+        "id": "02-11",
+        "type": "rectangle",
+        "angle": 0,
+        "strokeColor": "#2355a7",
+        "backgroundColor": "#eaf0fc",
+        "fillStyle": "solid",
+        "strokeWidth": 3,
+        "strokeStyle": "solid",
+        "roughness": 1,
+        "groupIds": [],
+        "frameId": null,
+        "index": "aA",
+        "roundness": null,
+        "boundElements": null,
+        "updated": 1796906603292,
+        "link": null,
+        "locked": false,
+        "isDeleted": false,
+        "x": 78,
+        "y": 445,
+        "width": 490,
+        "height": 112,
+        "seed": 21915,
+        "opacity": 100,
+        "version": 1,
+        "versionNonce": 341378644
+      },
+      {
+        "id": "02-12",
+        "type": "text",
+        "angle": 0,
+        "strokeColor": "#2355a7",
+        "backgroundColor": "transparent",
+        "fillStyle": "solid",
+        "strokeWidth": 2,
+        "strokeStyle": "solid",
+        "roughness": 0,
+        "groupIds": [],
+        "frameId": null,
+        "index": "aB",
+        "roundness": null,
+        "boundElements": null,
+        "updated": 1796906603292,
+        "link": null,
+        "locked": false,
+        "isDeleted": false,
+        "fontSize": 29,
+        "fontFamily": 2,
+        "textAlign": "left",
+        "verticalAlign": "top",
+        "lineHeight": 1.25,
+        "baseline": 0,
+        "containerId": null,
+        "originalText": "Files / incoming",
+        "autoResize": true,
+        "x": 100,
+        "y": 462,
+        "width": 1146,
+        "height": 36.25,
+        "seed": 22872,
+        "text": "Files / incoming",
+        "customData": {
+          "bold": true
+        },
+        "opacity": 100,
+        "version": 1,
+        "versionNonce": 27091124
+      },
+      {
+        "id": "02-13",
+        "type": "text",
+        "angle": 0,
+        "strokeColor": "#173044",
+        "backgroundColor": "transparent",
+        "fillStyle": "solid",
+        "strokeWidth": 2,
+        "strokeStyle": "solid",
+        "roughness": 0,
+        "groupIds": [],
+        "frameId": null,
+        "index": "aC",
+        "roundness": null,
+        "boundElements": null,
+        "updated": 1796906603292,
+        "link": null,
+        "locked": false,
+        "isDeleted": false,
+        "fontSize": 22,
+        "fontFamily": 2,
+        "textAlign": "left",
+        "verticalAlign": "top",
+        "lineHeight": 1.25,
+        "baseline": 0,
+        "containerId": null,
+        "originalText": "sales.parquet 파일을 저장",
+        "autoResize": true,
+        "x": 100,
+        "y": 509,
+        "width": 1146,
+        "height": 27.5,
+        "seed": 23829,
+        "text": "sales.parquet 파일을 저장",
+        "customData": {
+          "bold": false
+        },
+        "opacity": 100,
+        "version": 1,
+        "versionNonce": 2041136343
+      },
+      {
+        "id": "02-14",
+        "type": "rectangle",
+        "angle": 0,
+        "strokeColor": "#a05127",
+        "backgroundColor": "#fff0df",
+        "fillStyle": "solid",
+        "strokeWidth": 3,
+        "strokeStyle": "solid",
+        "roughness": 1,
+        "groupIds": [],
+        "frameId": null,
+        "index": "aD",
+        "roundness": null,
+        "boundElements": null,
+        "updated": 1796906603292,
+        "link": null,
+        "locked": false,
+        "isDeleted": false,
+        "x": 685,
+        "y": 445,
+        "width": 512,
+        "height": 112,
+        "seed": 24786,
+        "opacity": 100,
+        "version": 1,
+        "versionNonce": 786057901
+      },
+      {
+        "id": "02-15",
+        "type": "text",
+        "angle": 0,
+        "strokeColor": "#a05127",
+        "backgroundColor": "transparent",
+        "fillStyle": "solid",
+        "strokeWidth": 2,
+        "strokeStyle": "solid",
+        "roughness": 0,
+        "groupIds": [],
+        "frameId": null,
+        "index": "aE",
+        "roundness": null,
+        "boundElements": null,
+        "updated": 1796906603292,
+        "link": null,
+        "locked": false,
+        "isDeleted": false,
+        "fontSize": 29,
+        "fontFamily": 2,
+        "textAlign": "left",
+        "verticalAlign": "top",
+        "lineHeight": 1.25,
+        "baseline": 0,
+        "containerId": null,
+        "originalText": "Tables / sales",
+        "autoResize": true,
+        "x": 707,
+        "y": 462,
+        "width": 539,
+        "height": 36.25,
+        "seed": 25743,
+        "text": "Tables / sales",
+        "customData": {
+          "bold": true
+        },
+        "opacity": 100,
+        "version": 1,
+        "versionNonce": 1964959555
+      },
+      {
+        "id": "02-16",
+        "type": "text",
+        "angle": 0,
+        "strokeColor": "#173044",
+        "backgroundColor": "transparent",
+        "fillStyle": "solid",
+        "strokeWidth": 2,
+        "strokeStyle": "solid",
+        "roughness": 0,
+        "groupIds": [],
+        "frameId": null,
+        "index": "aF",
+        "roundness": null,
+        "boundElements": null,
+        "updated": 1796906603292,
+        "link": null,
+        "locked": false,
+        "isDeleted": false,
+        "fontSize": 22,
+        "fontFamily": 2,
+        "textAlign": "left",
+        "verticalAlign": "top",
+        "lineHeight": 1.25,
+        "baseline": 0,
+        "containerId": null,
+        "originalText": "Delta 형식으로 저장한 sales 테이블",
+        "autoResize": true,
+        "x": 707,
+        "y": 509,
+        "width": 539,
+        "height": 27.5,
+        "seed": 26700,
+        "text": "Delta 형식으로 저장한 sales 테이블",
+        "customData": {
+          "bold": false
+        },
+        "opacity": 100,
+        "version": 1,
+        "versionNonce": 1207568695
+      },
+      {
+        "id": "02-17",
+        "type": "arrow",
+        "angle": 0,
+        "strokeColor": "#2355a7",
+        "backgroundColor": "transparent",
+        "fillStyle": "solid",
+        "strokeWidth": 3,
+        "strokeStyle": "solid",
+        "roughness": 1,
+        "groupIds": [],
+        "frameId": null,
+        "index": "aG",
+        "roundness": null,
+        "boundElements": null,
+        "updated": 1796906603292,
+        "link": null,
+        "locked": false,
+        "isDeleted": false,
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            96,
+            0
+          ]
+        ],
+        "startBinding": null,
+        "endBinding": null,
+        "startArrowhead": null,
+        "endArrowhead": "arrow",
+        "lastCommittedPoint": null,
+        "x": 578,
+        "y": 505,
+        "width": 96,
+        "height": 0,
+        "seed": 27657,
+        "opacity": 100,
+        "version": 1,
+        "versionNonce": 474217053
+      },
+      {
+        "id": "02-18",
+        "type": "text",
+        "angle": 0,
+        "strokeColor": "#2355a7",
+        "backgroundColor": "transparent",
+        "fillStyle": "solid",
+        "strokeWidth": 2,
+        "strokeStyle": "solid",
+        "roughness": 0,
+        "groupIds": [],
+        "frameId": null,
+        "index": "aH",
+        "roundness": null,
+        "boundElements": null,
+        "updated": 1796906603292,
+        "link": null,
+        "locked": false,
+        "isDeleted": false,
+        "fontSize": 20,
+        "fontFamily": 2,
+        "textAlign": "left",
+        "verticalAlign": "top",
+        "lineHeight": 1.25,
+        "baseline": 0,
+        "containerId": null,
+        "originalText": "로드",
+        "autoResize": true,
+        "x": 599,
+        "y": 465,
+        "width": 647,
+        "height": 25,
+        "seed": 28614,
+        "text": "로드",
+        "customData": {
+          "bold": true
+        },
+        "opacity": 100,
+        "version": 1,
+        "versionNonce": 1318472233
+      },
+      {
+        "id": "02-19",
+        "type": "line",
+        "angle": 0,
+        "strokeColor": "#087d76",
+        "backgroundColor": "transparent",
+        "fillStyle": "solid",
+        "strokeWidth": 3,
+        "strokeStyle": "solid",
+        "roughness": 1,
+        "groupIds": [],
+        "frameId": null,
+        "index": "aI",
+        "roundness": null,
+        "boundElements": null,
+        "updated": 1796906603292,
+        "link": null,
+        "locked": false,
+        "isDeleted": false,
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            1145,
+            0
+          ]
+        ],
+        "startBinding": null,
+        "endBinding": null,
+        "startArrowhead": null,
+        "endArrowhead": null,
+        "lastCommittedPoint": null,
+        "x": 67,
+        "y": 621,
+        "width": 1145,
+        "height": 0,
+        "seed": 29571,
+        "opacity": 100,
+        "version": 1,
+        "versionNonce": 1396156931
+      },
+      {
+        "id": "02-20",
+        "type": "text",
+        "angle": 0,
+        "strokeColor": "#173044",
+        "backgroundColor": "transparent",
+        "fillStyle": "solid",
+        "strokeWidth": 2,
+        "strokeStyle": "solid",
+        "roughness": 0,
+        "groupIds": [],
+        "frameId": null,
+        "index": "aJ",
+        "roundness": null,
+        "boundElements": null,
+        "updated": 1796906603292,
+        "link": null,
+        "locked": false,
+        "isDeleted": false,
+        "fontSize": 24,
+        "fontFamily": 2,
+        "textAlign": "left",
+        "verticalAlign": "top",
+        "lineHeight": 1.25,
+        "baseline": 0,
+        "containerId": null,
+        "originalText": "Files에 Parquet을 올린 뒤, 테이블로 로드하면 Tables에서 조회할 수 있습니다.",
+        "autoResize": true,
+        "x": 67,
+        "y": 646,
+        "width": 1160,
+        "height": 30,
+        "seed": 30528,
+        "text": "Files에 Parquet을 올린 뒤, 테이블로 로드하면 Tables에서 조회할 수 있습니다.",
+        "customData": {
+          "bold": true
+        },
+        "opacity": 100,
+        "version": 1,
+        "versionNonce": 870369116
+      }
+    ],
+    "appState": {
+      "viewBackgroundColor": "#fffdf7"
+    },
+    "files": {}
+  },
+  "timeline": {
+    "id": "TSVQxYAw8lhgZma__nnG_",
+    "name": "Timeline 1",
+    "duration": 6500,
+    "fps": 30,
+    "tracks": [
+      {
+        "id": "vlqWZxlG03pDn2AmIsgsy",
+        "targetId": "__camera_frame__",
+        "targetType": "element",
+        "property": "translateX",
+        "keyframes": [
+          {
+            "id": "CZNNdi3uUtQ7alQTkCMuO",
+            "time": 0,
+            "value": 0,
+            "easing": "linear"
+          }
+        ],
+        "enabled": true
+      },
+      {
+        "id": "zsfL6k_Z583FqvVL-sH_q",
+        "targetId": "__camera_frame__",
+        "targetType": "element",
+        "property": "translateY",
+        "keyframes": [
+          {
+            "id": "ndwvNYfw-rORpK1xl4ZFh",
+            "time": 0,
+            "value": 0,
+            "easing": "linear"
+          }
+        ],
+        "enabled": true
+      },
+      {
+        "id": "VWytzdz1l1PWOzU3Dxjbm",
+        "targetId": "__camera_frame__",
+        "targetType": "element",
+        "property": "scaleX",
+        "keyframes": [
+          {
+            "id": "cAAWXabwinp3T-tCqL8ss",
+            "time": 0,
+            "value": 1,
+            "easing": "linear"
+          }
+        ],
+        "enabled": true
+      },
+      {
+        "id": "qt0rEjGd0l1TqSyHi6XWP",
+        "targetId": "__camera_frame__",
+        "targetType": "element",
+        "property": "scaleY",
+        "keyframes": [
+          {
+            "id": "g2b9JF69BZg1ZLz7SohCv",
+            "time": 0,
+            "value": 1,
+            "easing": "linear"
+          }
+        ],
+        "enabled": true
+      },
+      {
+        "id": "VgK3bLmPIFoKgaXcThs8W",
+        "targetId": "02-5",
+        "targetType": "element",
+        "property": "opacity",
+        "keyframes": [
+          {
+            "id": "bsT9FsjDZCsRXi1VU_Cyy",
+            "time": 0,
+            "value": 0,
+            "easing": "linear"
+          },
+          {
+            "id": "L1ynhKSdYDjP64W0gC7kV",
+            "time": 300,
+            "value": 0,
+            "easing": "linear"
+          },
+          {
+            "id": "dDWXUYzUrWTtSiWrmknjk",
+            "time": 730,
+            "value": 1,
+            "easing": "easeInOutCubic"
+          }
+        ],
+        "enabled": true
+      },
+      {
+        "id": "nNxDSv5SZcx6fkna6Xg3O",
+        "targetId": "02-6",
+        "targetType": "element",
+        "property": "opacity",
+        "keyframes": [
+          {
+            "id": "a55W3mzrHsqX_y3QLcb5P",
+            "time": 0,
+            "value": 0,
+            "easing": "linear"
+          },
+          {
+            "id": "Ygn6KBBnZUYM-TVmCLX1W",
+            "time": 300,
+            "value": 0,
+            "easing": "linear"
+          },
+          {
+            "id": "ElcnITiPUzrdjCPzljg8M",
+            "time": 730,
+            "value": 1,
+            "easing": "easeInOutCubic"
+          }
+        ],
+        "enabled": true
+      },
+      {
+        "id": "IyfQNs-lHxqZ4NUkQdIyD",
+        "targetId": "02-7",
+        "targetType": "element",
+        "property": "opacity",
+        "keyframes": [
+          {
+            "id": "I4SW8URqpGm9VHY7XMvWx",
+            "time": 0,
+            "value": 0,
+            "easing": "linear"
+          },
+          {
+            "id": "uqd2IgGF-zvtNTIqQtrUa",
+            "time": 300,
+            "value": 0,
+            "easing": "linear"
+          },
+          {
+            "id": "EHnu5zlRWeiBavH8MMRii",
+            "time": 730,
+            "value": 1,
+            "easing": "easeInOutCubic"
+          }
+        ],
+        "enabled": true
+      },
+      {
+        "id": "kShNZS0I8lV5HavFff25R",
+        "targetId": "02-8",
+        "targetType": "element",
+        "property": "drawProgress",
+        "keyframes": [
+          {
+            "id": "CRY4X_oDLTSDzqH5YL4AE",
+            "time": 0,
+            "value": 0,
+            "easing": "linear"
+          },
+          {
+            "id": "jx0hiU9NmzkD4TrmQlBmg",
+            "time": 950,
+            "value": 0,
+            "easing": "linear"
+          },
+          {
+            "id": "CNL7UIh-yqyEbCnyZ1DRV",
+            "time": 1380,
+            "value": 1,
+            "easing": "easeInOutCubic"
+          }
+        ],
+        "enabled": true
+      },
+      {
+        "id": "CriZprFjQbrvSkdAGwY0T",
+        "targetId": "02-9",
+        "targetType": "element",
+        "property": "drawProgress",
+        "keyframes": [
+          {
+            "id": "Ae5xhjsVzuUNyhlJ-89W-",
+            "time": 0,
+            "value": 0,
+            "easing": "linear"
+          },
+          {
+            "id": "e2C82USJccNdL1wq2V1Sl",
+            "time": 950,
+            "value": 0,
+            "easing": "linear"
+          },
+          {
+            "id": "kPhHNuFTap8Ogjh2bknpZ",
+            "time": 1380,
+            "value": 1,
+            "easing": "easeInOutCubic"
+          }
+        ],
+        "enabled": true
+      },
+      {
+        "id": "BEdH1m9j3Q5QUFAOfDTaK",
+        "targetId": "02-10",
+        "targetType": "element",
+        "property": "drawProgress",
+        "keyframes": [
+          {
+            "id": "SZCBWhYw78zmUOWA4avk6",
+            "time": 0,
+            "value": 0,
+            "easing": "linear"
+          },
+          {
+            "id": "Jp0lwfp_UuIwHPun5USCp",
+            "time": 1200,
+            "value": 0,
+            "easing": "linear"
+          },
+          {
+            "id": "ddlsHgjWlT0CFH8N5HhNY",
+            "time": 1630,
+            "value": 1,
+            "easing": "easeInOutCubic"
+          }
+        ],
+        "enabled": true
+      },
+      {
+        "id": "nYLYaR0jet8Qjedlk7hqv",
+        "targetId": "02-11",
+        "targetType": "element",
+        "property": "opacity",
+        "keyframes": [
+          {
+            "id": "FdgHuZ-bCf4eUZN97eJm2",
+            "time": 0,
+            "value": 0,
+            "easing": "linear"
+          },
+          {
+            "id": "ySeqHNkkAn_4MPrvusQPX",
+            "time": 1550,
+            "value": 0,
+            "easing": "linear"
+          },
+          {
+            "id": "l-eRrVHqQjQuxOBUBADIV",
+            "time": 1980,
+            "value": 1,
+            "easing": "easeInOutCubic"
+          }
+        ],
+        "enabled": true
+      },
+      {
+        "id": "zgl4YInOuvA-DVFRDFARk",
+        "targetId": "02-12",
+        "targetType": "element",
+        "property": "opacity",
+        "keyframes": [
+          {
+            "id": "8LeayWz8R_i8IAenJb1cB",
+            "time": 0,
+            "value": 0,
+            "easing": "linear"
+          },
+          {
+            "id": "QFe1-VPObXFe4wDTMCnrV",
+            "time": 1550,
+            "value": 0,
+            "easing": "linear"
+          },
+          {
+            "id": "9zb2x1geaGEDApIN-Meg1",
+            "time": 1980,
+            "value": 1,
+            "easing": "easeInOutCubic"
+          }
+        ],
+        "enabled": true
+      },
+      {
+        "id": "FCAlSDXECHWJNP_vq8GGk",
+        "targetId": "02-13",
+        "targetType": "element",
+        "property": "opacity",
+        "keyframes": [
+          {
+            "id": "LOT-Zy1YMI0nNpOkE2Qi8",
+            "time": 0,
+            "value": 0,
+            "easing": "linear"
+          },
+          {
+            "id": "mE6qqpPcF0b1LfDdNoWyZ",
+            "time": 1550,
+            "value": 0,
+            "easing": "linear"
+          },
+          {
+            "id": "b9R2jvZ0azWePQLvNqq98",
+            "time": 1980,
+            "value": 1,
+            "easing": "easeInOutCubic"
+          }
+        ],
+        "enabled": true
+      },
+      {
+        "id": "uTgqc1aRTPv0qnO9t4605",
+        "targetId": "02-14",
+        "targetType": "element",
+        "property": "opacity",
+        "keyframes": [
+          {
+            "id": "gVPEZCT4avFuWqSty3EX-",
+            "time": 0,
+            "value": 0,
+            "easing": "linear"
+          },
+          {
+            "id": "C1BLcqi0bJGwtGubJeeHz",
+            "time": 2650,
+            "value": 0,
+            "easing": "linear"
+          },
+          {
+            "id": "2sPwUVxzNZzXPQMDeyq-Y",
+            "time": 3080,
+            "value": 1,
+            "easing": "easeInOutCubic"
+          }
+        ],
+        "enabled": true
+      },
+      {
+        "id": "DdTKywosHdx5AS_WFc1B1",
+        "targetId": "02-15",
+        "targetType": "element",
+        "property": "opacity",
+        "keyframes": [
+          {
+            "id": "X3JAcZNsmTOt0WUplY5WC",
+            "time": 0,
+            "value": 0,
+            "easing": "linear"
+          },
+          {
+            "id": "eI_aK-6b1bdiPk9yFICTA",
+            "time": 2650,
+            "value": 0,
+            "easing": "linear"
+          },
+          {
+            "id": "VKOA2PDNBx9-qVrDFteSq",
+            "time": 3080,
+            "value": 1,
+            "easing": "easeInOutCubic"
+          }
+        ],
+        "enabled": true
+      },
+      {
+        "id": "R5j_QzVP5NaDPlR7AiCQN",
+        "targetId": "02-16",
+        "targetType": "element",
+        "property": "opacity",
+        "keyframes": [
+          {
+            "id": "LzU_AddLd3dUzgiwZWSqh",
+            "time": 0,
+            "value": 0,
+            "easing": "linear"
+          },
+          {
+            "id": "y9R-MIbmsX-yFBAvEwX8r",
+            "time": 2650,
+            "value": 0,
+            "easing": "linear"
+          },
+          {
+            "id": "6VC9XGzjO5aSWlY_WoVC0",
+            "time": 3080,
+            "value": 1,
+            "easing": "easeInOutCubic"
+          }
+        ],
+        "enabled": true
+      },
+      {
+        "id": "4lI0DpMsHJeUtlrPwJuAs",
+        "targetId": "02-17",
+        "targetType": "element",
+        "property": "drawProgress",
+        "keyframes": [
+          {
+            "id": "NrsyxXbt15YdIvgypK-Ty",
+            "time": 0,
+            "value": 0,
+            "easing": "linear"
+          },
+          {
+            "id": "pk3LNTpc8_GAo9rRCdoqp",
+            "time": 2110,
+            "value": 0,
+            "easing": "linear"
+          },
+          {
+            "id": "us-BVuYUL0kQI0Jxreoxe",
+            "time": 2540,
+            "value": 1,
+            "easing": "easeInOutCubic"
+          }
+        ],
+        "enabled": true
+      },
+      {
+        "id": "08JT02dyNLzyLSCoFAjo4",
+        "targetId": "02-18",
+        "targetType": "element",
+        "property": "opacity",
+        "keyframes": [
+          {
+            "id": "Q2STPAdiaWZYXuy_u92zM",
+            "time": 0,
+            "value": 0,
+            "easing": "linear"
+          },
+          {
+            "id": "9pdU3PyQRKcWNwnCel8js",
+            "time": 2110,
+            "value": 0,
+            "easing": "linear"
+          },
+          {
+            "id": "gOQe_nlGfyBaRB6WTed6f",
+            "time": 2540,
+            "value": 1,
+            "easing": "easeInOutCubic"
+          }
+        ],
+        "enabled": true
+      },
+      {
+        "id": "nT7XgF8x1dvBGDxQ7Zo7T",
+        "targetId": "02-20",
+        "targetType": "element",
+        "property": "opacity",
+        "keyframes": [
+          {
+            "id": "QnXaQK1Fqp7QPezu2RtJI",
+            "time": 0,
+            "value": 0,
+            "easing": "linear"
+          },
+          {
+            "id": "qYpldES9v1utGoeNvFjTx",
+            "time": 3500,
+            "value": 0,
+            "easing": "linear"
+          },
+          {
+            "id": "ct6l6h4EscpHPlMTUMyhy",
+            "time": 3930,
+            "value": 1,
+            "easing": "easeInOutCubic"
+          }
+        ],
+        "enabled": true
+      }
+    ]
+  },
+  "playback": {
+    "clipStart": 0,
+    "clipEnd": 6500,
+    "cameraFrame": {
+      "aspectRatio": "16:9",
+      "width": 1280,
+      "x": 0,
+      "y": 0
+    }
+  },
+  "authoring": {
+    "version": 1,
+    "documentRevision": 4,
+    "timelineRevision": 3,
+    "actions": []
+  },
+  "preferredWorkspace": "studio"
+}

@@ -1,0 +1,101 @@
+[
+  {
+    "second": 2.7,
+    "camera": [
+      0,
+      0,
+      1280,
+      720
+    ],
+    "visiblePaths": 22,
+    "pen": "visible",
+    "texts": [],
+    "brushMasks": 90
+  },
+  {
+    "second": 20.8,
+    "camera": [
+      43,
+      55,
+      1177.6,
+      662.4
+    ],
+    "visiblePaths": 83,
+    "pen": "visible",
+    "texts": [
+      "주문하기",
+      "주문 서버",
+      "ORDER #41",
+      "응답 끊김"
+    ],
+    "brushMasks": 90
+  },
+  {
+    "second": 36.5,
+    "camera": [
+      1020,
+      65,
+      1049.6,
+      590.4
+    ],
+    "visiblePaths": 126,
+    "pen": "hidden",
+    "texts": [
+      "ORDER #41",
+      "같은 주문을 다시 보냄",
+      "ORDER #42",
+      "둘 다 저장됨"
+    ],
+    "brushMasks": 90
+  },
+  {
+    "second": 41.7,
+    "camera": [
+      1800,
+      0,
+      1280,
+      720
+    ],
+    "visiblePaths": 163,
+    "pen": "visible",
+    "texts": [
+      "주문 서버"
+    ],
+    "brushMasks": 90
+  },
+  {
+    "second": 53.5,
+    "camera": [
+      2010,
+      73,
+      1062.4,
+      597.6
+    ],
+    "visiblePaths": 206,
+    "pen": "visible",
+    "texts": [
+      "주문 서버",
+      "ORDER #41",
+      "K7 → #41"
+    ],
+    "brushMasks": 90
+  },
+  {
+    "second": 60,
+    "camera": [
+      1800,
+      0,
+      1280,
+      720
+    ],
+    "visiblePaths": 236,
+    "pen": "hidden",
+    "texts": [
+      "주문하기",
+      "주문 서버",
+      "ORDER #41",
+      "K7 → #41"
+    ],
+    "brushMasks": 90
+  }
+]

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Microsoft Fabric 시각 초안 · __REVIEW_VERSION__</title>
+<style>
+  :root { color-scheme: light; font: 16px Arial, "Malgun Gothic", sans-serif; color: #173044; background: #edf2ef; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { width: min(100% - 32px, 1152px); margin: 25px auto 40px; }
+  header, .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  h1 { font-size: 22px; margin: 0; }
+  nav { display: flex; flex-wrap: wrap; gap: 7px; margin: 16px 0; }
+  button { font: inherit; color: inherit; background: #fffdf7; border: 1px solid #a4b9b4; border-radius: 6px; padding: 8px 12px; cursor: pointer; }
+  button[aria-current=true] { background: #087d76; border-color: #087d76; color: white; }
+  button:hover { box-shadow: 0 0 0 2px #7aaea6; }
+  #stage { aspect-ratio: 16 / 9; overflow: hidden; background: #fffdf7; box-shadow: 0 8px 24px #17304418; border: 1px solid #cbd7d1; }
+  svg { display: block; width: 100%; height: 100%; }
+  .toolbar { justify-content: start; margin-top: 14px; }
+  input { accent-color: #087d76; flex: 1 1 180px; }
+  output { font-variant-numeric: tabular-nums; }
+  a { color: #2355a7; }
+  details { margin-top: 18px; }
+  #hint { line-height: 1.55; }
+</style>
+<main>
+  <header><h1>Microsoft Fabric 시각 초안</h1><span>검토본 __REVIEW_VERSION__</span></header>
+  <nav aria-label="슬라이드"></nav>
+  <div id="stage" role="img"></div>
+  <div class="toolbar">
+    <button id="play">처음부터 재생</button>
+    <button id="full">완성 화면</button>
+    <input id="time" type="range" min="0" aria-label="애니메이션 시간">
+    <output id="elapsed"></output>
+  </div>
+  <details><summary>이 페이지의 기술 출처</summary><ul id="sources"></ul></details>
+  <p id="hint">수정할 내용은 채팅에서 페이지 번호와 함께 알려 주세요. 이 버전을 PPT로 제작해도 되면 “__REVIEW_VERSION__ 승인, PPT 제작”이라고 남겨 주세요.</p>
+</main>
+<script type="application/json" id="slides">__SLIDE_DATA__</script>
+<script>
+  const slideData = document.querySelector('#slides').textContent.trim();
+  if (!slideData.startsWith('[')) {
+    document.title = 'Fabric 애니메이션 검토본 열기';
+    const message = document.createElement('p');
+    message.append('이 파일은 검토본 제작용 템플릿입니다. ');
+    const review = document.createElement('a');
+    review.href = './revisions/v5/review.html';
+    review.textContent = 'Fabric 5장 애니메이션 검토본 v5 열기';
+    message.append(review);
+    document.querySelector('main').replaceChildren(message);
+  } else {
+    initializeReview(slideData);
+  }
+
+  function initializeReview(slideData) {
+  const slides = JSON.parse(slideData);
+  const nav = document.querySelector('nav');
+  const stage = document.querySelector('#stage');
+  const play = document.querySelector('#play');
+  const full = document.querySelector('#full');
+  const time = document.querySelector('#time');
+  const elapsed = document.querySelector('#elapsed');
+  const sources = document.querySelector('#sources');
+  let current, svg, groups, animation;
+  let playing = false;
+
+  function render(index) {
+    const [camera, props] = current.frames[index];
+    svg.setAttribute('viewBox', camera.join(' '));
+    groups.forEach(({ group, paths }, i) => {
+      const [opacity, progress] = props[i];
+      group.style.opacity = progress === 0 ? 0 : opacity;
+      paths.forEach(({ node, length }) => {
+        node.style.strokeDasharray = progress === 1 ? '' : length;
+        node.style.strokeDashoffset = progress === 1 ? '' : (1 - progress) * length;
+      });
+    });
+    time.value = index;
+    elapsed.value = `${(index / 30).toFixed(1)}초 / ${(Number(time.max) / 30).toFixed(1)}초`;
+  }
+  function stop() {
+    cancelAnimationFrame(animation);
+    playing = false;
+    play.textContent = '처음부터 재생';
+  }
+  function select(index) {
+    stop();
+    current = slides[index];
+    stage.innerHTML = current.svg;
+    stage.setAttribute('aria-label', current.title);
+    svg = stage.querySelector('svg');
+    groups = [...svg.querySelectorAll('g')].map(group => ({
+      group, paths: [...group.querySelectorAll('path[fill="none"]')]
+        .map(node => ({ node, length: node.getTotalLength() })),
+    }));
+    time.max = current.frames.length - 1;
+    render(Number(time.max));
+    [...nav.children].forEach((b, i) => b.setAttribute('aria-current', i === index));
+    sources.replaceChildren(...current.sources.map(url => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = url; a.textContent = url;
+      li.append(a);
+      return li;
+    }));
+  }
+  slides.forEach((s, i) => {
+    const button = document.createElement('button');
+    button.textContent = `${s.id} ${s.section}`;
+    button.addEventListener('click', () => select(i));
+    nav.append(button);
+  });
+  play.addEventListener('click', () => {
+    if (playing) { stop(); return; }
+    playing = true;
+    play.textContent = '정지';
+    const start = performance.now();
+    render(0);
+    function tick(now) {
+      const next = Math.min(Number(time.max), Math.floor((now - start) * 30 / 1000));
+      render(next);
+      if (next < Number(time.max)) animation = requestAnimationFrame(tick);
+      else stop();
+    }
+    animation = requestAnimationFrame(tick);
+  });
+  full.addEventListener('click', () => { stop(); render(Number(time.max)); });
+  time.addEventListener('input', () => { stop(); render(Number(time.value)); });
+  select(0);
+  }
+</script>
+</html>

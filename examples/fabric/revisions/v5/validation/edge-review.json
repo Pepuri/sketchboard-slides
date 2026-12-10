@@ -1,0 +1,57 @@
+[
+  {
+    "slide": 1,
+    "render": "pass",
+    "playbackAndScrub": "pass",
+    "camera": [
+      0,
+      0,
+      1280,
+      720
+    ]
+  },
+  {
+    "slide": 2,
+    "render": "pass",
+    "playbackAndScrub": "pass",
+    "camera": [
+      0,
+      0,
+      1280,
+      720
+    ]
+  },
+  {
+    "slide": 3,
+    "render": "pass",
+    "playbackAndScrub": "pass",
+    "camera": [
+      55,
+      33,
+      1163.6364,
+      654.5455
+    ]
+  },
+  {
+    "slide": 4,
+    "render": "pass",
+    "playbackAndScrub": "pass",
+    "camera": [
+      28,
+      28,
+      1185.1852,
+      666.6667
+    ]
+  },
+  {
+    "slide": 5,
+    "render": "pass",
+    "playbackAndScrub": "pass",
+    "camera": [
+      0,
+      0,
+      1280,
+      720
+    ]
+  }
+]

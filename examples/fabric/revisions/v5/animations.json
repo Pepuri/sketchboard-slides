@@ -1,0 +1,256 @@
+{
+  "version": 1,
+  "slides": {
+    "01": {
+      "groups": {
+        "step-0300-reveal": {
+          "effect": "entrance_fade",
+          "order": 1,
+          "delay": 0.3,
+          "duration": 0.43,
+          "trigger": "with-previous"
+        },
+        "step-0980-reveal": {
+          "effect": "entrance_fade",
+          "order": 2,
+          "delay": 0.98,
+          "duration": 0.43,
+          "trigger": "with-previous"
+        },
+        "step-1640-reveal": {
+          "effect": "entrance_fade",
+          "order": 3,
+          "delay": 1.64,
+          "duration": 0.43,
+          "trigger": "with-previous"
+        },
+        "step-2150-arrow": {
+          "effect": "entrance_wipe",
+          "order": 4,
+          "delay": 2.15,
+          "duration": 0.43,
+          "trigger": "with-previous"
+        },
+        "step-2500-reveal": {
+          "effect": "entrance_fade",
+          "order": 5,
+          "delay": 2.5,
+          "duration": 0.43,
+          "trigger": "with-previous"
+        },
+        "step-3500-reveal": {
+          "effect": "entrance_fade",
+          "order": 6,
+          "delay": 3.5,
+          "duration": 0.43,
+          "trigger": "with-previous"
+        }
+      }
+    },
+    "02": {
+      "groups": {
+        "step-0300-reveal": {
+          "effect": "entrance_fade",
+          "order": 1,
+          "delay": 0.3,
+          "duration": 0.43,
+          "trigger": "with-previous"
+        },
+        "step-0950-arrow": {
+          "effect": "entrance_wipe",
+          "order": 2,
+          "delay": 0.95,
+          "duration": 0.43,
+          "trigger": "with-previous"
+        },
+        "step-0950-reveal": {
+          "effect": "entrance_fade",
+          "order": 3,
+          "delay": 0.95,
+          "duration": 0.43,
+          "trigger": "with-previous"
+        },
+        "step-1200-arrow": {
+          "effect": "entrance_wipe",
+          "order": 4,
+          "delay": 1.2,
+          "duration": 0.43,
+          "trigger": "with-previous"
+        },
+        "step-1550-reveal": {
+          "effect": "entrance_fade",
+          "order": 5,
+          "delay": 1.55,
+          "duration": 0.43,
+          "trigger": "with-previous"
+        },
+        "step-2110-arrow": {
+          "effect": "entrance_wipe",
+          "order": 6,
+          "delay": 2.11,
+          "duration": 0.43,
+          "trigger": "with-previous"
+        },
+        "step-2110-reveal": {
+          "effect": "entrance_fade",
+          "order": 7,
+          "delay": 2.11,
+          "duration": 0.43,
+          "trigger": "with-previous"
+        },
+        "step-2650-reveal": {
+          "effect": "entrance_fade",
+          "order": 8,
+          "delay": 2.65,
+          "duration": 0.43,
+          "trigger": "with-previous"
+        },
+        "step-3500-reveal": {
+          "effect": "entrance_fade",
+          "order": 9,
+          "delay": 3.5,
+          "duration": 0.43,
+          "trigger": "with-previous"
+        }
+      }
+    },
+    "03": {
+      "groups": {
+        "step-0350-reveal": {
+          "effect": "entrance_fade",
+          "order": 1,
+          "delay": 0.35,
+          "duration": 0.43,
+          "trigger": "with-previous"
+        },
+        "step-1400-reveal": {
+          "effect": "entrance_fade",
+          "order": 2,
+          "delay": 1.4,
+          "duration": 0.43,
+          "trigger": "with-previous"
+        },
+        "step-2200-arrow": {
+          "effect": "entrance_wipe",
+          "order": 3,
+          "delay": 2.2,
+          "duration": 0.43,
+          "trigger": "with-previous"
+        },
+        "step-2720-reveal": {
+          "effect": "entrance_fade",
+          "order": 4,
+          "delay": 2.72,
+          "duration": 0.43,
+          "trigger": "with-previous"
+        },
+        "step-3500-reveal": {
+          "effect": "entrance_fade",
+          "order": 5,
+          "delay": 3.5,
+          "duration": 0.43,
+          "trigger": "with-previous"
+        }
+      }
+    },
+    "04": {
+      "groups": {
+        "step-0300-reveal": {
+          "effect": "entrance_fade",
+          "order": 1,
+          "delay": 0.3,
+          "duration": 0.43,
+          "trigger": "with-previous"
+        },
+        "step-0750-reveal": {
+          "effect": "entrance_fade",
+          "order": 2,
+          "delay": 0.75,
+          "duration": 0.43,
+          "trigger": "with-previous"
+        },
+        "step-1450-reveal": {
+          "effect": "entrance_fade",
+          "order": 3,
+          "delay": 1.45,
+          "duration": 0.43,
+          "trigger": "with-previous"
+        },
+        "step-2150-arrow": {
+          "effect": "entrance_wipe",
+          "order": 4,
+          "delay": 2.15,
+          "duration": 0.43,
+          "trigger": "with-previous"
+        },
+        "step-2700-reveal": {
+          "effect": "entrance_fade",
+          "order": 5,
+          "delay": 2.7,
+          "duration": 0.43,
+          "trigger": "with-previous"
+        },
+        "step-3500-reveal": {
+          "effect": "entrance_fade",
+          "order": 6,
+          "delay": 3.5,
+          "duration": 0.43,
+          "trigger": "with-previous"
+        }
+      }
+    },
+    "05": {
+      "groups": {
+        "step-0330-reveal": {
+          "effect": "entrance_fade",
+          "order": 1,
+          "delay": 0.33,
+          "duration": 0.43,
+          "trigger": "with-previous"
+        },
+        "step-0900-arrow": {
+          "effect": "entrance_wipe",
+          "order": 2,
+          "delay": 0.9,
+          "duration": 0.43,
+          "trigger": "with-previous"
+        },
+        "step-1350-reveal": {
+          "effect": "entrance_fade",
+          "order": 3,
+          "delay": 1.35,
+          "duration": 0.43,
+          "trigger": "with-previous"
+        },
+        "step-2050-arrow": {
+          "effect": "entrance_wipe",
+          "order": 4,
+          "delay": 2.05,
+          "duration": 0.43,
+          "trigger": "with-previous"
+        },
+        "step-2500-reveal": {
+          "effect": "entrance_fade",
+          "order": 5,
+          "delay": 2.5,
+          "duration": 0.43,
+          "trigger": "with-previous"
+        },
+        "step-2980-reveal": {
+          "effect": "entrance_fade",
+          "order": 6,
+          "delay": 2.98,
+          "duration": 0.43,
+          "trigger": "with-previous"
+        },
+        "step-3500-reveal": {
+          "effect": "entrance_fade",
+          "order": 7,
+          "delay": 3.5,
+          "duration": 0.43,
+          "trigger": "with-previous"
+        }
+      }
+    }
+  }
+}

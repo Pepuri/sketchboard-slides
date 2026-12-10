@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주문은 왜 두 건이 됐을까?</title>
+<style>
+  :root { font: 16px Arial, "Malgun Gothic", sans-serif; color: #223a34; background: #eaf0e8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { max-width: 1024px; margin: 28px auto; padding: 0 16px; }
+  header { display:flex; justify-content: space-between; align-items: center; gap:12px; }
+  h1 { font-size: clamp(21px, 4vw, 29px); letter-spacing:-.045em; margin: 0; }
+  .duration { font-size: 14px; color: #416255; white-space: nowrap; }
+  nav { display: flex; flex-wrap: wrap; gap: 7px; margin: 13px 0; }
+  button { font: inherit; color: inherit; background: #f7faf4; border: 1px solid #a5bbb0;
+    border-radius: 5px; padding: 8px 13px; cursor: pointer; }
+  button:hover { border-color: #087f70; background: #eff8ef; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #986209; outline-offset: 3px; }
+  button[aria-current="true"] { background: #d6eadd; border-color: #8aaf98; font-weight: bold; }
+  #play { color: white; background: #17664e; border-color: #17664e; min-width: 105px; }
+  figure { margin: 0; overflow: hidden; border-radius: 9px; border:1px solid #bfcdc1; box-shadow: 0 4px 20px #253b3619; }
+  svg { display: block; width: 100%; aspect-ratio: 16 / 9; background: #fffcf1; }
+  figcaption { background: #223a34; color: #fdfef6; padding: 14px 19px 16px; min-height: 83px; }
+  figcaption strong { display:block; font-size: 19px; }
+  figcaption span { display:block; margin-top: 4px; line-height: 1.4; color: #d9ebe0; font-size: 15px; }
+  .controls { display: flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:12px; }
+  input { accent-color: #17664e; min-width:100px; flex: 1 1 100px; }
+  output { font-variant-numeric: tabular-nums; font-size: 14px; }
+  footer { font-size: 14px; margin-top: 18px; color: #416255; }
+  a { color: #17664e; }
+</style>
+<main>
+  <header><h1>주문은 왜 두 건이 됐을까?</h1><span class="duration"></span></header>
+  <nav aria-label="장면"></nav>
+  <figure>
+    <svg viewBox="0 0 1280 720" role="img" aria-label="주문 요청과 재시도가 진행되는 화이트보드"></svg>
+    <figcaption><strong></strong><span></span></figcaption>
+  </figure>
+  <div class="controls">
+    <button id="play">재생</button><button id="restart">처음으로</button>
+    <input id="seek" type="range" min="0" value="0" aria-label="재생 위치">
+    <output></output>
+  </div>
+  <footer>요청이 한 번 더 전달되는 상황을 단순화한 예제입니다. <a href="https://docs.stripe.com/api/idempotent_requests">멱등성 키 동작 예시</a></footer>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+  const data = JSON.parse(document.querySelector('#data').textContent);
+  const board = document.querySelector('svg');
+  const seek = document.querySelector('#seek');
+  const play = document.querySelector('#play');
+  const restart = document.querySelector('#restart');
+  const time = document.querySelector('output');
+  const caption = document.querySelector('figcaption strong');
+  const detail = document.querySelector('figcaption span');
+  const nav = document.querySelector('nav');
+  const max = data.frames.length - 1;
+  const ns = 'http://www.w3.org/2000/svg';
+  document.querySelector('.duration').textContent = `${data.duration/1000}초 화이트보드`;
+  let frame = 0, animation, isPlaying = false, activeBeat = -1, activeChapter = -1;
+
+  function add(type, attrs={}, parent=board) {
+    const node = document.createElementNS(ns,type);
+    Object.entries(attrs).forEach(([k,v])=>node.setAttribute(k,v));
+    parent.append(node);
+    return node;
+  }
+  const defs = add('defs');
+  const nodes = data.marks.map((m, i) => {
+    if (m.value) {
+      const node=add('text',{x:m.x,y:m.y,fill:m.color,'font-size':m.size,'font-weight':'700',
+        'font-family':'Arial, Malgun Gothic'});
+      node.textContent=m.value;
+      return {node};
+    }
+    const d = 'M'+m.points.map(p=>p.join(' ')).join(' L')+(m.fill?' Z':'');
+    if (m.ink) {
+      const id = `brush-${i}`;
+      const x = m.points.map(p=>p[0]), y = m.points.map(p=>p[1]);
+      const mask = add('mask',{id,maskUnits:'userSpaceOnUse',x:Math.min(...x)-16,y:Math.min(...y)-16,
+        width:Math.max(...x)-Math.min(...x)+32,height:Math.max(...y)-Math.min(...y)+32},defs);
+      const center = add('path',{d,fill:'none',stroke:'white','stroke-width':m.width*1.8,
+        'stroke-linecap':'round','stroke-linejoin':'round'},mask);
+      const node = add('path',{d:m.ink,fill:m.color,mask:`url(#${id})`});
+      const length = center.getTotalLength();
+      center.style.strokeDasharray=length;
+      return {node,center,length};
+    }
+    const node=add('path',{d,fill:m.fill?m.color:'none',stroke:m.fill?'none':m.color,
+      'stroke-width':m.width??0,'stroke-linecap':'round','stroke-linejoin':'round'});
+    const length = m.fill?0:node.getTotalLength();
+    if(length)node.style.strokeDasharray=length;
+    return {node,length};
+  });
+  const tip = add('circle',{r:6,fill:'#263e35',stroke:'#fff9e4','stroke-width':2});
+  seek.max=max;
+
+  function render(index) {
+    frame=index;
+    const [camera, state]=data.frames[index];
+    const ms=index*1000/data.fps;
+    board.setAttribute('viewBox',camera.join(' '));
+    let drawing = -1;
+    nodes.forEach(({node,center=node,length}, i)=>{
+      const [alpha,progress,x,y]=state[i];
+      const shown=alpha>0 && progress>0;
+      node.style.visibility=shown?'visible':'hidden';
+      if(!shown) return;
+      node.style.opacity=alpha;
+      node.setAttribute('transform',x||y?`translate(${x} ${y})`:'');
+      if(length) {
+        center.style.strokeDashoffset=(1-progress)*length;
+        if(progress<1 && data.marks[i].width<12) {
+          const p=center.getPointAtLength(progress*length);
+          if(p.x+x>=camera[0] && p.x+x<camera[0]+camera[2] &&
+             p.y+y>=camera[1] && p.y+y<camera[1]+camera[3]) drawing=i;
+        }
+      }
+    });
+    tip.style.visibility=drawing<0?'hidden':'visible';
+    if (drawing>=0) {
+      const {node,center=node,length}=nodes[drawing];
+      const [,progress,x,y]=state[drawing];
+      const p=center.getPointAtLength(progress*length);
+      tip.setAttribute('cx',p.x+x);
+      tip.setAttribute('cy',p.y+y);
+    }
+    const beat=data.beats.findLastIndex(([start])=>ms>=start);
+    if(beat!==activeBeat) {
+      activeBeat=beat;
+      caption.textContent=data.beats[beat][1];
+      detail.textContent=data.beats[beat][2];
+    }
+    const chapter=data.chapters.findLastIndex(([start])=>ms>=start);
+    if(chapter!==activeChapter) {
+      activeChapter=chapter;
+      [...nav.children].forEach((b,i)=>b.setAttribute('aria-current',i===chapter));
+    }
+    seek.value=frame;
+    time.value=`${(ms/1000).toFixed(1)} / ${data.duration/1000}초`;
+  }
+  function pause() {
+    clearInterval(animation);
+    isPlaying=false;
+    play.textContent=frame===max?'다시 재생':'재생';
+  }
+  function run() {
+    if(frame===max)render(0);
+    const startFrame=frame, start=performance.now();
+    isPlaying=true;
+    play.textContent='일시 정지';
+    animation=setInterval(()=>{
+      const next=Math.min(max,startFrame+Math.floor((performance.now()-start)*data.fps/1000));
+      if(next!==frame)render(next);
+      if(next===max)pause();
+    },1000/data.fps);
+  }
+  data.chapters.forEach(([ms,title])=>{
+    const button=document.createElement('button');
+    button.textContent=title;
+    button.addEventListener('click',()=>{
+      pause();
+      render(Math.round(ms*data.fps/1000));
+      run();
+    });
+    nav.append(button);
+  });
+  play.addEventListener('click',()=>isPlaying?pause():run());
+  restart.addEventListener('click',()=>{pause();render(0);});
+  seek.addEventListener('input',()=>{pause();render(Number(seek.value));});
+  render(0);
+</script>
+</html>
