@@ -16,6 +16,8 @@ cd sketchboard-slides
 
 Follow [Windows setup](#windows-setup) once to build the local tools and connect Excalimate. Start a fresh Codex chat in this project and invoke `$sketchboard-slides`.
 
+Sketch reviews use recorded pen-on-paper sound, synchronized to drawing strokes, with a mute control and silent reading holds. The skill includes the [recording credit and CC0 terms](.agents/skills/sketchboard-slides/assets/pen-paper/SOURCE.txt) and the [local audio renderer](.agents/skills/sketchboard-slides/scripts/pen-track.mjs). Korean emphasis uses Nanum Pen Script when hand-drawn strokes cannot reproduce the intended letterform; the underline can carry the writing motion.
+
 ## Start a project
 
 Open this checkout in Codex and invoke `$sketchboard-slides`. Give it the subject, audience, desired length, and any slide template or visual reference. For an illustrated lesson, ask it to finish one representative scene first so you can review the drawing, lettering, pacing, and camera movement.

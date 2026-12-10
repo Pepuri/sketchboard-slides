@@ -15,7 +15,7 @@ const delta = `${learn}/data-engineering/lakehouse-and-delta-tables`;
 const parquet = 'https://parquet.apache.org/docs/overview/';
 const protocol = 'https://github.com/delta-io/delta/blob/master/PROTOCOL.md';
 
-function slide(key, section, title, deck, takeaway, sources, design, zoom) {
+export function slide(key, section, title, deck, takeaway, sources, design, zoom, series = 'MICROSOFT FABRIC') {
   const elements = [];
   const steps = {};
   function add(type, x, y, width, height, props, at) {
@@ -38,7 +38,7 @@ function slide(key, section, title, deck, takeaway, sources, design, zoom) {
     text(x + 22, y + 17, title, 29, color, at, true);
     text(x + 22, y + 64, detail, 22, ink, at);
   };
-  text(65, 47, `MICROSOFT FABRIC  /  ${section}`, 18, teal, 0, true);
+  text(65, 47, `${series}  /  ${section}`, 18, teal, 0, true);
   text(65, 85, title, 47, ink, 0, true);
   text(66, 155, deck, 24, muted, 0);
   line(67, 210, 1145, 0, teal, 0);

@@ -1,10 +1,10 @@
+import {penTrack} from './pen-track.mjs';
 import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
-import storyboard from './storyboard.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const repo = path.join(root, '.tools/excalimate');
@@ -19,7 +19,12 @@ const rough = require('roughjs').generator();
 const { generateNKeysBetween } = await upstream('fractional-indexing');
 const review = process.argv[2];
 assert.match(review ?? '', /^v[1-9][0-9]*$/);
-const dest = path.join(root, 'examples/fabric/revisions', review);
+const topic = process.argv[3] ?? 'fabric';
+assert.match(topic, /^[a-z][a-z0-9-]*$/);
+const example = path.join(root, 'examples', topic);
+const { default: storyboard, mode = 'sketch', reviewTitle = 'Microsoft Fabric 시각 초안' } =
+  await import(pathToFileURL(path.join(example, 'storyboard.mjs')).href);
+const dest = path.join(example, 'revisions', review);
 await mkdir(path.dirname(dest), { recursive: true });
 await mkdir(dest);
 const temp = path.join(root, '.tools/project-tmp');
@@ -34,14 +39,31 @@ const round = n => Number(n.toFixed(4));
 const svgOpen = '<svg xmlns="http://www.w3.org/2000/svg" lang="ko-KR" viewBox="0 0 1280 720">';
 const json = data => JSON.stringify(data, null, 2) + '\n';
 
+let artwork = {};
 function draw(el) {
+  if (artwork[el.id]) return `<image x="${el.x}" y="${el.y}" width="${el.width}" height="${el.height}" href="${artwork[el.id].dataURL}"/>`;
   const { x, y, width, height, strokeColor, strokeWidth, backgroundColor } = el;
   const options = {
-    roughness: 1.1, bowing: 1.3, seed: el.seed, stroke: strokeColor,
+    roughness: mode==='formal'?0:1.1, bowing: mode==='formal'?0:1.3, seed: el.seed, stroke: strokeColor,
     strokeWidth, fixedDecimalPlaceDigits: 2, fillStyle: 'solid',
   };
   if (el.type === 'text') {
-    return `<text x="${x}" y="${round(y + el.fontSize)}" font-size="${el.fontSize}" font-family="Arial, Malgun Gothic" font-weight="${el.customData?.bold ? 'bold' : 'normal'}" fill="${strokeColor}">${xml(el.text)}</text>`;
+    return `<text x="${x}" y="${round(y + el.fontSize)}" font-size="${mode==='sketch'?el.fontSize*1.17:el.fontSize}" font-family="${mode==='sketch'?'Segoe Print, Nanum Pen Script, Malgun Gothic':'Arial, Malgun Gothic'}" font-weight="${el.customData?.bold ? 'bold' : 'normal'}" fill="${strokeColor}">${xml(el.text)}</text>`;
+  }
+  if (el.customData?.filled) {
+    const points=el.points.map(([a,b])=>[x+a,y+b].join(',')).join(' ');
+    return `<polygon points="${points}" fill="${backgroundColor}"/>`;
+  }
+  if (el.id.includes('-contour-')) {
+    const pts=el.points.map(([a,b])=>[x+a,y+b].join(' '));
+    return `<path d="M${pts.join(' L')}" stroke="${strokeColor}" stroke-width="${strokeWidth}" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`;
+  }
+  if ((el.id.includes('-pen-') || el.id.includes('-motif-'))) {
+    const pts=el.points.map(([dx,dy])=>[x+dx,y+dy]);
+    let d='M'+pts[0].join(' ');
+    for(let i=1;i<pts.length-1;i++) d+=' Q'+pts[i].join(' ')+' '+pts[i].map((v,k)=>(v+pts[i+1][k])/2).join(' ');
+    d+=' L'+pts.at(-1).join(' ');
+    return `<path d="${d}" fill="none" stroke="${strokeColor}" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round"/>`;
   }
   const paths = el.type === 'rectangle'
     ? [rough.rectangle(x, y, width, height, { ...options, fill: backgroundColor })]
@@ -78,7 +100,21 @@ await client.connect(transport);
 try {
   const { tools } = await client.listTools();
   for (const spec of storyboard) {
-    const clipEnd = 6500;
+    const clipEnd = spec.clipEnd ?? 6500;
+    artwork = {};
+    const files = {};
+    for (const [id, name] of Object.entries(spec.icons ?? {})) {
+      const source = await readFile(path.join(example, 'icons', name + '.svg'));
+      const fileId = createHash('sha1').update(source).digest('hex');
+      const asset = {id: fileId, mimeType: 'image/svg+xml', dataURL: 'data:image/svg+xml;base64,' + source.toString('base64'), created: 1};
+      artwork[id] = files[fileId] = asset;
+    }
+    function attachArtwork(scene) {
+      Object.assign(scene.files, files);
+      for (const el of scene.elements) {
+        if (artwork[el.id]) Object.assign(el, {type:'image', fileId:artwork[el.id].id, status:'saved', scale:[1,1], crop:null});
+      }
+    }
     const indices = generateNKeysBetween(null, null, spec.elements.length);
     const elements = spec.elements.map((el, i) => ({
       ...el, index: indices[i],
@@ -89,19 +125,21 @@ try {
       elements: JSON.parse(await call('get_scene')),
       appState: { viewBackgroundColor: spec.paper }, files: {},
     };
+    const animationElements = structuredClone(scene.elements);
+    attachArtwork(scene);
     await writeFile(path.join(dest, 'scenes', `${spec.key}.excalidraw`), json(scene));
     const keyframes = scene.elements.flatMap(el => {
       const at = spec.steps[el.id];
       if (!at) return [];
-      const property = el.type === 'arrow' || el.type === 'line' ? 'drawProgress' : 'opacity';
+      const property = !el.customData?.filled && (el.type === 'arrow' || el.type === 'line') ? 'drawProgress' : 'opacity';
       return [
         { targetId: el.id, property, time: 0, value: 0 },
         { targetId: el.id, property, time: at, value: 0 },
-        { targetId: el.id, property, time: at + 430, value: 1, easing: 'easeInOutCubic' },
+        { targetId: el.id, property, time: at + (spec.inkDurations?.[el.id] ?? 430), value: 1, easing: 'easeInOutCubic' },
       ];
     });
     await call('create_animated_scene', {
-      elements: scene.elements, keyframes, duration: clipEnd, clipEnd,
+      elements: animationElements, keyframes, duration: clipEnd, clipEnd,
       cameraFrame: { x: 0, y: 0, width: 1280, aspectRatio: '16:9' },
     });
     if (spec.zoom) {
@@ -117,6 +155,7 @@ try {
     await call('save_checkpoint', { id: checkpoint });
     const raw = await readFile(path.join(temp, 'excalimate-mcp-checkpoints', `${checkpoint}.json`), 'utf8');
     const project = decodeProjectDocument(raw);
+    attachArtwork(project.scene);
     project.metadata.name = spec.title;
     project.scene.appState.viewBackgroundColor = spec.paper;
     project.preferredWorkspace = 'studio';
@@ -129,10 +168,12 @@ try {
     const previewSvg = svgOpen + background + targets.map(el =>
       `<g id="${el.id}">${draw(el)}</g>`).join('') + '</svg>';
     const groups = new Map();
+    const durations = new Map();
     for (const el of targets) {
       const at = spec.steps[el.id] ?? 0;
-      const role = el.type === 'arrow' ? 'arrow' : 'reveal';
+      const role = ['arrow','line','image'].includes(el.type) ? 'arrow' : 'reveal';
       const key = at === 0 ? 'static' : `${String(at).padStart(4, '0')}-${role}`;
+      durations.set(key,Math.max(durations.get(key) ?? 0,spec.inkDurations?.[el.id] ?? 430));
       groups.set(key, [...(groups.get(key) ?? []), draw(el)]);
     }
     const sortedGroups = [...groups].sort(([a], [b]) =>
@@ -145,7 +186,7 @@ try {
         .map(([key], i) => [`step-${key}`, {
           effect: key.endsWith('-arrow') ? 'entrance_wipe' : 'entrance_fade',
           order: i + 1, delay: Number(key.slice(0, 4)) / 1000,
-          duration: 0.43, trigger: 'with-previous',
+          duration: durations.get(key)/1000, trigger: 'with-previous',
         }])),
     };
     await writeFile(path.join(dest, 'svg_output', `${spec.key}.svg`), pptSvg);
@@ -153,7 +194,7 @@ try {
       `${spec.deck}\n\n${spec.takeaway}\n\n## Sources\n\n${spec.sources.map(s => `- ${s}`).join('\n')}\n`);
 
     const engine = new AnimationEngine();
-    const frames = Array.from({ length: 196 }, (_, i) => {
+    const frames = Array.from({ length: Math.round(clipEnd*30/1000)+1 }, (_, i) => {
       const state = engine.computeFrame(project.timeline, i * 1000 / 30);
       const camera = state.get(CAMERA_FRAME_TARGET_ID);
       return [
@@ -167,8 +208,17 @@ try {
     assert.ok(frames[0][1].some(([opacity, draw]) => opacity === 0 || draw === 0));
     assert.ok(frames.at(-1)[1].every(([opacity, draw]) => opacity === 1 && draw === 1));
     if (spec.zoom) assert.ok(frames.some(([camera]) => camera[2] < 1280));
+    let audioData;
+    if (mode==='sketch') {
+      await mkdir(path.join(dest,'media'),{recursive:true});
+      const wav=penTrack(frames,targets);
+      audioData='data:audio/wav;base64,'+wav.toString('base64');
+      const credit=await readFile(path.join(root,'.agents/skills/sketchboard-slides/assets/pen-paper/SOURCE.txt'));
+      await writeFile(path.join(dest,'media','pen-source.txt'),credit);
+      await writeFile(path.join(dest,'media',spec.key+'-pen.wav'),wav);
+    }
     slides.push({ id: spec.key, title: spec.title, section: spec.section, sources: spec.sources,
-      frames, svg: previewSvg });
+      audioData, takeaway: spec.takeaway, finishedArtwork: spec.finishedArtwork ?? [], pen: mode==='sketch', frames, svg: previewSvg });
     results.push({ slide: spec.key, elements: targets.length, fps: 30, durationMs: clipEnd,
       tracks: project.timeline.tracks.length, frames: frames.length, cameraMotion: !!spec.zoom });
   }
@@ -177,7 +227,16 @@ try {
   await client.close();
 }
 const wrapper = await readFile(new URL('./review-template.html', import.meta.url), 'utf8');
-const html = wrapper.replaceAll('__REVIEW_VERSION__', review)
+let template=wrapper;
+if(mode==='sketch'){
+  const font=await readFile(path.join(root,'assets/nanum-pen/NanumPenScript-Regular.ttf'));
+  template=template.replace('<style>', `<style>@font-face{font-family:"Nanum Pen Script";src:url(data:font/ttf;base64,${font.toString('base64')}) format("truetype");}`);
+  const media=path.join(dest,'media');await mkdir(media,{recursive:true});
+  await writeFile(path.join(media,'NanumPenScript-Regular.ttf'),font);
+  await writeFile(path.join(media,'OFL.txt'),await readFile(path.join(root,'assets/nanum-pen/OFL.txt')));
+}
+const html = template.replaceAll('Microsoft Fabric 시각 초안', () => xml(reviewTitle))
+  .replaceAll('__REVIEW_VERSION__', review)
   .replace('__SLIDE_DATA__', () => JSON.stringify(slides).replaceAll('<', '\\u003c'));
 await writeFile(path.join(dest, 'review.html'), html);
 await writeFile(path.join(dest, 'animations.json'), json(powerPointMotion));
