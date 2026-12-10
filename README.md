@@ -1,15 +1,26 @@
-# Technical Presentation
+# Sketchboard Slides
 
-**Sketch is the default** for whiteboard lessons. Request **Formal** for a presentation using intact product icons, conventional typography and quiet transitions. Ask for both to compare the same lesson in the browser. See the [visual mode guide](.agents/skills/technical-presentation/references/visual-modes.md). The included Korean handwriting font is [Nanum Pen Script](assets/nanum-pen/OFL.txt), licensed under the SIL Open Font License.
+**Sketch is the default** for whiteboard lessons. Request **Formal** for a presentation using intact product icons, conventional typography and quiet transitions. Ask for both to compare the same lesson in the browser. See the [visual mode guide](.agents/skills/sketchboard-slides/references/visual-modes.md). The included Korean handwriting font is [Nanum Pen Script](assets/nanum-pen/OFL.txt), licensed under the SIL Open Font License.
 
 
 A Windows-first Codex skill for turning technical concepts into hand-drawn explainers, reviewing the animation in a browser, and producing an editable PowerPoint after the user approves the reviewed revision.
 
+## Get started on Windows
+
+Clone the repository and open its folder as a project in Codex.
+
+```powershell
+git clone https://github.com/Pepuri/sketchboard-slides.git
+cd sketchboard-slides
+```
+
+Follow [Windows setup](#windows-setup) once to build the local tools and connect Excalimate. Start a fresh Codex chat in this project and invoke `$sketchboard-slides`.
+
 ## Start a project
 
-Open this checkout in Codex and invoke `$technical-presentation`. Give it the subject, audience, desired length, and any slide template or visual reference. For an illustrated lesson, ask it to finish one representative scene first so you can review the drawing, lettering, pacing, and camera movement.
+Open this checkout in Codex and invoke `$sketchboard-slides`. Give it the subject, audience, desired length, and any slide template or visual reference. For an illustrated lesson, ask it to finish one representative scene first so you can review the drawing, lettering, pacing, and camera movement.
 
-> Use $technical-presentation to teach new data engineers the difference between change data capture and full loads. Build the first illustrated scene for browser review. Use my PowerPoint template for the final deck.
+> Use $sketchboard-slides to teach new data engineers the difference between change data capture and full loads. Build the first illustrated scene for browser review. Use my PowerPoint template for the final deck.
 
 The skill researches the topic, drafts editable Excalidraw scenes, animates them with Excalimate, and submits a browser preview. Revisions can return to any earlier stage. Explicit approval of that revision unlocks PowerPoint export and desktop playback checks.
 
@@ -68,7 +79,7 @@ To edit either source format in the browser, serve the built editor over loopbac
 
 | Path | Purpose |
 | --- | --- |
-| [`.agents/skills/technical-presentation/`](.agents/skills/technical-presentation/SKILL.md) | Skill entry point, [whiteboard direction](.agents/skills/technical-presentation/references/whiteboard.md), and [release workflow](.agents/skills/technical-presentation/references/workflow.md) |
+| [`.agents/skills/sketchboard-slides/`](.agents/skills/sketchboard-slides/SKILL.md) | Skill entry point, [whiteboard direction](.agents/skills/sketchboard-slides/references/whiteboard.md), and [release workflow](.agents/skills/sketchboard-slides/references/workflow.md) |
 | `examples/whiteboard/` | Illustration and lettering sources, lesson timing, browser player, and a 60-second revision |
 | `examples/fabric/` | Storyboard, five-slide generator, and a revision with editable scenes, animations, SVG conversion inputs, and slide notes |
 | [`scripts/release.py`](scripts/release.py) | Seals review inputs with SHA-256, checks the conversion inputs, and verifies approval before launching the local PPT Master exporter |

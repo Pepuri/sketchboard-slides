@@ -1,11 +1,11 @@
 ---
-name: technical-presentation
+name: sketchboard-slides
 description: Create sketch-first whiteboard lessons or formal technical training decks and architecture or data-flow explainers with editable Excalidraw scenes, Excalimate animation, browser review, and an approval-gated editable PowerPoint release. Use for technical education materials that need this staged workflow.
 ---
 
-# Technical Presentation
+# Sketchboard Slides
 
-Use the technical-presentation checkout that contains `.tools/` and `scripts/release.py`. If the skill is installed separately, locate the checkout before running local tools. Create a separate project folder per topic. Keep research, original scenes, animations, review material, and release outputs in named revisions. Open [workflow.md](references/workflow.md) for the tool routes, approval record, transfer choices, and checks.
+Use the sketchboard-slides checkout that contains `.tools/` and `scripts/release.py`. If the skill is installed separately, locate the checkout before running local tools. Create a separate project folder per topic. Keep research, original scenes, animations, review material, and release outputs in named revisions. Open [workflow.md](references/workflow.md) for the tool routes, approval record, transfer choices, and checks.
 
 1. **Research and story.** Establish the audience, the question the lesson answers, primary sources, and a concrete example. For a whiteboard explainer, write the scene in visual beats with a question, an event the learner can follow, its consequence, and a resolution. Read [whiteboard.md](references/whiteboard.md) when the user wants a live-drawing or video-lesson treatment.
 2. **Choose the visual mode and draft.** Default to **Sketch** for technical lessons, whiteboard requests, and unspecified style. Choose **Formal** when explicitly requested or when the brief requires a corporate template. Generate both only for comparison requests. Record the mode with the revision. Read [visual-modes.md](references/visual-modes.md) before designing the first scene. Apply the chosen treatment to the entire canvas. Save editable Excalidraw sources in 16:9 unless the template specifies otherwise.

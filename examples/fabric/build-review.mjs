@@ -60,7 +60,7 @@ function draw(el) {
     `<path d="${p.d}" fill="${p.fill}" stroke="${p.stroke}" stroke-width="${p.strokeWidth}"/>`).join('');
 }
 
-const client = new Client({ name: 'technical-presentation-review', version: '1.0.0' });
+const client = new Client({ name: 'sketchboard-slides-review', version: '1.0.0' });
 const transport = new StdioClientTransport({
   command: process.execPath, args: [path.join(repo, 'mcp-server/dist/index.js'), '--stdio'],
   cwd: root, env: { ...process.env, TMP: temp, TEMP: temp },

@@ -83,7 +83,7 @@ def main():
     if (project / "animations.json").is_file():
         run_ppt_master("animation_config.py", "validate", project)
     if args.action == "export":
-        output = project / "release" / f"technical-presentation-{project.name}.pptx"
+        output = project / "release" / f"sketchboard-slides-{project.name}.pptx"
         if output.exists():
             raise ValueError(f"Release already exists: {output}")
         output.parent.mkdir(exist_ok=True)
