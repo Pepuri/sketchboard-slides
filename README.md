@@ -1,5 +1,8 @@
 # Technical Presentation
 
+**Sketch is the default** for whiteboard lessons. Request **Formal** for a presentation using intact product icons, conventional typography and quiet transitions. Ask for both to compare the same lesson in the browser. See the [visual mode guide](.agents/skills/technical-presentation/references/visual-modes.md). The included Korean handwriting font is [Nanum Pen Script](assets/nanum-pen/OFL.txt), licensed under the SIL Open Font License.
+
+
 A Windows-first Codex skill for turning technical concepts into hand-drawn explainers, reviewing the animation in a browser, and producing an editable PowerPoint after the user approves the reviewed revision.
 
 ## Start a project

@@ -1,0 +1,15 @@
+# Visual modes
+
+## Sketch (default)
+Compose a board an instructor could draw while telling the story. Follow one concrete object or decision across scenes. Leave room for annotations. Keep the terminal frame recognizably hand drawn even with playback paused.
+
+- Inventory every visible icon, connector and text role. Build original drawings for actors, devices and state from a few expressive, editable strokes. For a branded service, consult its official shape and terms; use a permitted intact mark when needed, or draw an original educational illustration of its function and label the service. Keep palette, line weight and perspective coherent. A polished logo replacing the drawing at the end defeats this treatment.
+- Draw characteristic geometry in a plausible order, starting at the point of contact. Let the nib follow the actual growing stroke around corners; lift between disconnected paths. A rectangular wipe or diagonal reveal over a static image cannot stand in for drawing the subject.
+- Give titles, service labels, numerals and annotations a consistent hand-lettered appearance. Write focal words with timed centerline strokes in natural writing order. Use a locally bundled, licensed handwriting face for supporting text; keep the text editable and its timing legible. Preserve transcripts and licensed font sources for export.
+- Use quiet paper friction during drawing, a mute control, and silent holds. Move the camera only to follow a meaningful action. Verify a mid-stroke frame, a silent hold, and the completed board. Review representative Hangul and Latin text at normal size.
+
+## Formal (explicit)
+Use intact official service icons, aligned geometry, conventional line weights, and the supplied slide master. Use Malgun Gothic for Hangul and Arial for Latin text and numbers by default. Use restrained native entrances and transitions to show the same causal sequence. Start silent and omit the pen cursor. Confirm the approved layout and text remain editable in the final deck.
+
+## Compare and release
+For a comparison, preserve the technical claims and example across modes. Give each mode its own review and digest. Approval identifies the chosen mode and revision. If PowerPoint cannot reproduce the approved pen behavior natively, preserve the editable still and use an approved local motion clip with its synchronized sound. Verify the actual exported slide show after approval.
