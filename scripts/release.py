@@ -5,13 +5,14 @@ import hashlib
 import json
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 from pathlib import Path
 
 
 TOOLS = Path(__file__).resolve().parents[1] / ".tools"
 PYTHON = TOOLS / "ppt-venv/Scripts/python.exe"
 PPT_MASTER = TOOLS / "ppt-master/skills/ppt-master/scripts"
-REVIEW_FILES = ("review.html", "animations.json", "design_spec.md", "spec_lock.md")
+REVIEW_FILES = ("review.html", "font-mode.txt", "animations.json", "design_spec.md", "spec_lock.md")
 REVIEW_DIRS = ("scenes", "animation", "svg_output", "notes", "media", "templates")
 
 
@@ -86,11 +87,25 @@ def main():
         output = project / "release" / f"sketchboard-slides-{project.name}.pptx"
         if output.exists():
             raise ValueError(f"Release already exists: {output}")
+        mode_file = project / "font-mode.txt"
+        if sys.platform == "win32" and mode_file.is_file():
+            helper = TOOLS.parent / ".agents/skills/sketchboard-slides/scripts/ensure-fonts.ps1"
+            subprocess.run(["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass",
+                            "-File", str(helper), "-Mode", mode_file.read_text().strip()], check=True)
         output.parent.mkdir(exist_ok=True)
-        run_ppt_master(
-            "svg_to_pptx.py", project, "--quick-generate", "--with-notes",
-            "--conversion-trace", "--output", output,
-        )
+        with TemporaryDirectory(dir=output.parent) as temp:
+            staged = Path(temp) / output.name
+            run_ppt_master(
+                "svg_to_pptx.py", project, "--quick-generate", "--with-notes",
+                "--conversion-trace", "--output", staged,
+            )
+            if (project / "animations.json").is_file():
+                skill_scripts = TOOLS.parent / ".agents/skills/sketchboard-slides/scripts"
+                sys.path.insert(0, str(skill_scripts))
+                from finish_native_ink import finish_native_ink
+                finish_native_ink(project, staged)
+            staged.replace(output)
+        print(f"Saved: {output}")
 
 
 if __name__ == "__main__":

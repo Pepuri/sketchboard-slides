@@ -1,4 +1,6 @@
+import {planStroke} from '../../.agents/skills/sketchboard-slides/scripts/native-ink.mjs';
 import {penTrack} from './pen-track.mjs';
+import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
@@ -24,9 +26,14 @@ assert.match(topic, /^[a-z][a-z0-9-]*$/);
 const example = path.join(root, 'examples', topic);
 const { default: storyboard, mode = 'sketch', reviewTitle = 'Microsoft Fabric 시각 초안' } =
   await import(pathToFileURL(path.join(example, 'storyboard.mjs')).href);
+if (process.platform === 'win32') {
+  execFileSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
+    path.join(root, '.agents/skills/sketchboard-slides/scripts/ensure-fonts.ps1'), '-Mode', mode], {stdio: 'inherit'});
+}
 const dest = path.join(example, 'revisions', review);
 await mkdir(path.dirname(dest), { recursive: true });
 await mkdir(dest);
+await writeFile(path.join(dest, 'font-mode.txt'), mode);
 const temp = path.join(root, '.tools/project-tmp');
 await mkdir(temp, { recursive: true });
 for (const folder of ['scenes', 'animation', 'svg_output', 'notes']) {
@@ -189,7 +196,47 @@ try {
           duration: durations.get(key)/1000, trigger: 'with-previous',
         }])),
     };
-    await writeFile(path.join(dest, 'svg_output', `${spec.key}.svg`), pptSvg);
+    let releaseSvg=pptSvg;
+    if(mode==='sketch'){
+      const nodes=[], cues=[];
+      function insert(markup, start, duration, edge){
+        if(!start){nodes.push(markup);return;}
+        const key='ink-'+String(nodes.length).padStart(4,'0')+'-'+(edge??'fade');
+        nodes.push(`<g id="${key}">${markup}</g>`);
+        cues.push({key,start,duration,edge});
+      }
+      for(const el of targets){
+        const at=spec.steps[el.id]??0, span=spec.inkDurations?.[el.id]??430;
+        if(!at || !['line','arrow'].includes(el.type) || el.customData?.filled){
+          insert(draw(el),at,span,null);
+          continue;
+        }
+        const points=el.points.map(([dx,dy])=>[el.x+dx,el.y+dy]);
+        const paths=[points];
+        if(el.type==='arrow'){
+          const [x,y]=points.at(-1), [px,py]=points.at(-2), angle=Math.atan2(y-py,x-px);
+          for(const bend of [-.52,.52]) paths.push([[x,y],[x-13*Math.cos(angle+bend),y-13*Math.sin(angle+bend)]]);
+        }
+        const lengths=paths.map(path=>path.slice(1).reduce((sum,p,i)=>sum+Math.hypot(p[0]-path[i][0],p[1]-path[i][1]),0));
+        const total=lengths.reduce((a,b)=>a+b,0);
+        let time=at;
+        for(const [j,path] of paths.entries()){
+          const duration=total?span*lengths[j]/total:0;
+          for(const run of planStroke(path,time,duration)){
+            const d='M'+run.points.map(point=>point.join(' ')).join(' L');
+            insert(`<path d="${d}" fill="none" stroke="${el.strokeColor}" stroke-width="${el.strokeWidth}" stroke-linecap="round" stroke-linejoin="round"/>`,run.startMs,run.durationMs,run.edge);
+          }
+          time+=duration;
+        }
+      }
+      releaseSvg=svgOpen+background+nodes.join('')+'</svg>';
+      cues.sort((a,b)=>a.start-b.start);
+      powerPointMotion.slides[spec.key]={groups:Object.fromEntries(cues.map((c,i)=>[c.key,{
+        effect:c.edge?'entrance_wipe':'entrance_fade',order:i+1,delay:Math.round(c.start)/1000,
+        duration:Math.max(20,Math.round(c.duration))/1000,trigger:'with-previous'
+      }]))};
+    }
+    await writeFile(path.join(dest, 'svg_output', `${spec.key}.svg`), releaseSvg);
     await writeFile(path.join(dest, 'notes', `${spec.key}.md`),
       `${spec.deck}\n\n${spec.takeaway}\n\n## Sources\n\n${spec.sources.map(s => `- ${s}`).join('\n')}\n`);
 

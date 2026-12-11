@@ -1,0 +1,9 @@
+# Native PowerPoint ink
+
+Use actual PowerPoint text boxes for headings, captions and labels. Preserve the original draw order for stacked shapes. Use a separate native stroke for a handwritten underline. Keep the recorded pen WAV embedded as audio.
+
+1. Follow the source points from start to finish. Split curves and closed outlines at turns so the slide-show wipe follows the local direction. Allocate each run its share of the approved stroke duration by length. Complete an arrow shaft before its head. The reusable planner is [native-ink.mjs](../scripts/native-ink.mjs).
+2. Set the native Wipe origin edge for each segment: left for a rightward line, right for a leftward line, top for downward travel and bottom for upward travel. Retain editable freeforms and independent text. Give fills short reveals. Use Morph between suitable approved slide states.
+3. Schedule visual cues and recorded pen audio from one common slide-entry clock. The audio is a concurrent play effect. Check the exported timeline for accidental sequential waits equal to the WAV duration. The paginated sketch builder writes ink groups in stacking order, and [finish_native_ink.py](../scripts/finish_native_ink.py) sets their directional effects and embeds the approved audio during release.
+4. Open the output in desktop PowerPoint. In a temporary copy, change text and move a shape and verify the edit plays. Inspect a partially drawn arrow or contour in a slide-show capture or PowerPoint video render: its origin stays fixed while its endpoint advances. Check the opposite-direction response arrow, sound alignment, and final reading hold. Editing stroke timing may require retiming the separate audio track.
+5. If an isolated camera or motion sequence needs a clip, scope the clip to that element and retain editable neighboring content. A full-slide movie changes editability; obtain explicit user direction for that delivery.

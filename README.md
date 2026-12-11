@@ -30,6 +30,8 @@ The skill researches the topic, drafts editable Excalidraw scenes, animates them
 
 Open the [three-slide duplicate order lesson (v6)](examples/duplicate-orders/revisions/v6/review.html) locally to see the default sketch treatment and hear the recorded pen sound. Rebuild a new revision with `node examples/fabric/build-review.mjs v7 duplicate-orders`.
 
+Sketch PowerPoint releases use editable stroke segments, directional Wipes and a separate pen audio track. Text and shape edits appear in the slide show. See the [native PowerPoint ink guide](.agents/skills/sketchboard-slides/references/native-ink.md).
+
 ## Examples
 
 | Example | Preview and sources | Verified |
@@ -114,3 +116,15 @@ The Fabric example passed the SVG preflight with zero blocking errors and passed
 - [Perfect Freehand](https://github.com/steveruizok/perfect-freehand) is an Excalidraw dependency used to render pressure-sensitive pen outlines in the whiteboard review.
 
 The workflow runs locally without paid APIs or hosted rendering. This repository is available under the [MIT License](LICENSE). The upstream dependencies retain their respective licenses.
+
+## Windows font setup
+
+On Windows run the bundled `scripts/ensure-fonts.ps1 -Mode Sketch` before authoring and PowerPoint export. Use `-Mode Formal` for formal decks. The example builder runs this automatically. Sketch uses Nanum Pen for Korean and Segoe Print for Latin text and numbers. Formal uses Malgun Gothic and Arial. The installer checks the installed families and registers missing fonts for the current Windows user. Nanum Pen ships with its OFL license. For missing Microsoft fonts, use `-LicensedFontDirectory` with an authorized local Windows font source. Restart an already-open PowerPoint instance if its font picker is stale. Run the same check on the playback PC.
+
+From the repository root, check the presentation PC with:
+
+```powershell
+& ./.agents/skills/sketchboard-slides/scripts/ensure-fonts.ps1 -Mode Sketch -CheckOnly
+```
+
+Omit `-CheckOnly` to install missing fonts. The Windows builder and the approved export of revisions that contain `font-mode.txt` invoke the installer automatically.

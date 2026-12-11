@@ -19,7 +19,7 @@ Give the learner a visual anchor to follow, such as the same request envelope, o
 
 Finish one representative continuous sequence before applying the treatment to a long deck. Use review feedback on the illustration detail, lettering, and the purpose of each camera move to set the design bar. Play it at normal speed, check an intermediate drawing frame, confirm a moving object retains its meaning, and compare the camera during movement and after the hold. Include seeking and captions. Default to pen sound without narration in Sketch; honor a request for silence. For letterforms that do not match the chosen handwriting face, keep the real glyph and draw its underline. Open the source animation in Excalimate as well when editing there is part of the handoff.
 
-Use native PowerPoint animation for reveals that survive the conversion. For exact pen order, timing, or a continuous camera move, keep the animation as an editable source project, use an approved MP4 in the presentation, and retain an editable PowerPoint still where useful. If 100% native editability is required, decide which motion can be approximated before approval. Verify final playback after approval.
+For PowerPoint, follow [native ink](native-ink.md) to preserve editability, pen direction, drawing order and recorded sound. Review motion in the desktop slide show after export.
 
 
 ## Recorded pen audio
