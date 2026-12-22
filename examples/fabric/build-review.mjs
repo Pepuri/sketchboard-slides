@@ -1,3 +1,4 @@
+import {cameraTrack, verifyCamera, objectTrack} from '../../.agents/skills/sketchboard-slides/scripts/camera-track.mjs';
 import {planStroke} from '../../.agents/skills/sketchboard-slides/scripts/native-ink.mjs';
 import {penTrack} from './pen-track.mjs';
 import {execFileSync} from 'node:child_process';
@@ -24,7 +25,7 @@ assert.match(review ?? '', /^v[1-9][0-9]*$/);
 const topic = process.argv[3] ?? 'fabric';
 assert.match(topic, /^[a-z][a-z0-9-]*$/);
 const example = path.join(root, 'examples', topic);
-const { default: storyboard, mode = 'sketch', reviewTitle = 'Microsoft Fabric 시각 초안' } =
+const { default: storyboard, mode = 'sketch', language = 'ko', reviewTitle = 'Microsoft Fabric 시각 초안' } =
   await import(pathToFileURL(path.join(example, 'storyboard.mjs')).href);
 if (process.platform === 'win32') {
   execFileSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
@@ -43,7 +44,8 @@ for (const folder of ['scenes', 'animation', 'svg_output', 'notes']) {
 const xml = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const round = n => Number(n.toFixed(4));
-const svgOpen = '<svg xmlns="http://www.w3.org/2000/svg" lang="ko-KR" viewBox="0 0 1280 720">';
+assert.ok(['ko', 'en'].includes(language), 'Expected language ko or en');
+const svgOpen = `<svg xmlns="http://www.w3.org/2000/svg" lang="${language === 'en' ? 'en' : 'ko-KR'}" viewBox="0 0 1280 720">`;
 const json = data => JSON.stringify(data, null, 2) + '\n';
 
 let artwork = {};
@@ -145,11 +147,17 @@ try {
         { targetId: el.id, property, time: at + (spec.inkDurations?.[el.id] ?? 430), value: 1, easing: 'easeInOutCubic' },
       ];
     });
+    const translations = objectTrack(spec.moves ?? [], elements, clipEnd);
+    const moving = new Set(translations.map(k => k.targetId));
+    keyframes.push(...translations);
     await call('create_animated_scene', {
       elements: animationElements, keyframes, duration: clipEnd, clipEnd,
       cameraFrame: { x: 0, y: 0, width: 1280, aspectRatio: '16:9' },
     });
-    if (spec.zoom) {
+    if (spec.shots != null) {
+      assert.ok(!spec.zoom, 'Choose either shots or zoom for '+spec.key);
+      await call('add_camera_keyframes_batch', { keyframes: cameraTrack(spec.shots, clipEnd) });
+    } else if (spec.zoom) {
       const camera = { x: spec.zoom.x, y: spec.zoom.y, scaleX: 1 / spec.zoom.scale, scaleY: 1 / spec.zoom.scale };
       const keys = Object.entries(camera).flatMap(([property, value]) =>
         [[3950, property.startsWith('scale') ? 1 : 0], [4650, value], [5550, value],
@@ -175,16 +183,18 @@ try {
     const previewSvg = svgOpen + background + targets.map(el =>
       `<g id="${el.id}">${draw(el)}</g>`).join('') + '</svg>';
     const groups = new Map();
+    const starts = new Map();
     const durations = new Map();
     for (const el of targets) {
       const at = spec.steps[el.id] ?? 0;
       const role = ['arrow','line','image'].includes(el.type) ? 'arrow' : 'reveal';
       const key = at === 0 ? 'static' : `${String(at).padStart(4, '0')}-${role}`;
+      starts.set(key, at);
       durations.set(key,Math.max(durations.get(key) ?? 0,spec.inkDurations?.[el.id] ?? 430));
       groups.set(key, [...(groups.get(key) ?? []), draw(el)]);
     }
     const sortedGroups = [...groups].sort(([a], [b]) =>
-      (a === 'static' ? '' : a).localeCompare(b === 'static' ? '' : b));
+      starts.get(a) - starts.get(b) || a.localeCompare(b));
     const pptSvg = svgOpen + background + sortedGroups
       .map(([key, nodes]) => key === 'static' ? nodes.join('') :
         `<g id="step-${key}">${nodes.join('')}</g>`).join('') + '</svg>';
@@ -192,7 +202,7 @@ try {
       groups: Object.fromEntries(sortedGroups.filter(([key]) => key !== 'static')
         .map(([key], i) => [`step-${key}`, {
           effect: key.endsWith('-arrow') ? 'entrance_wipe' : 'entrance_fade',
-          order: i + 1, delay: Number(key.slice(0, 4)) / 1000,
+          order: i + 1, delay: starts.get(key) / 1000,
           duration: durations.get(key)/1000, trigger: 'with-previous',
         }])),
     };
@@ -248,12 +258,23 @@ try {
         [camera.translateX, camera.translateY, camera.scaleX * 1280, camera.scaleY * 720].map(round),
         targets.map(el => {
           const change = state.get(el.id);
-          return [round(change?.opacity ?? 1), round(change?.drawProgress ?? 1)];
+          const props = [round(change?.opacity ?? 1), round(change?.drawProgress ?? 1)];
+          if (moving.has(el.id)) props.push(round(change.translateX), round(change.translateY));
+          return props;
         }),
       ];
     });
     assert.ok(frames[0][1].some(([opacity, draw]) => opacity === 0 || draw === 0));
     assert.ok(frames.at(-1)[1].every(([opacity, draw]) => opacity === 1 && draw === 1));
+    for (const {ids, offsets} of spec.moves ?? []) {
+      for (const id of ids) {
+        const i = targets.findIndex(el => el.id === id);
+        assert.ok(i >= 0 && frames.at(-1)[1][i][2] === 0 && frames.at(-1)[1][i][3] === 0,
+          'Motion must end at the SVG position of ' + id);
+        assert.deepEqual(frames[0][1][i].slice(2), offsets[0].slice(1).map(round), 'Wrong start for ' + id);
+      }
+    }
+    if (spec.shots != null) verifyCamera(spec.shots, frames);
     if (spec.zoom) assert.ok(frames.some(([camera]) => camera[2] < 1280));
     let audioData;
     if (mode==='sketch') {
@@ -267,7 +288,7 @@ try {
     slides.push({ id: spec.key, title: spec.title, section: spec.section, sources: spec.sources,
       audioData, takeaway: spec.takeaway, finishedArtwork: spec.finishedArtwork ?? [], pen: mode==='sketch', frames, svg: previewSvg });
     results.push({ slide: spec.key, elements: targets.length, fps: 30, durationMs: clipEnd,
-      tracks: project.timeline.tracks.length, frames: frames.length, cameraMotion: !!spec.zoom });
+      tracks: project.timeline.tracks.length, frames: frames.length, cameraMotion: !!(spec.shots || spec.zoom), movingElements: moving.size });
   }
   await writeFile(path.join(dest, 'mcp-test.json'), json({ tools: tools.length, results }));
 } finally {
@@ -282,6 +303,7 @@ if(mode==='sketch'){
   await writeFile(path.join(media,'NanumPenScript-Regular.ttf'),font);
   await writeFile(path.join(media,'OFL.txt'),await readFile(path.join(root,'assets/nanum-pen/OFL.txt')));
 }
+if (language === 'en') template = template.replace('<html lang="ko">', '<html lang="en">');
 const html = template.replaceAll('Microsoft Fabric 시각 초안', () => xml(reviewTitle))
   .replaceAll('__REVIEW_VERSION__', review)
   .replace('__SLIDE_DATA__', () => JSON.stringify(slides).replaceAll('<', '\\u003c'));

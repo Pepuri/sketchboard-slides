@@ -1,27 +1,19 @@
 # Whiteboard explainers
 
-Use this mode for a request inspired by an animated lesson or live board drawing. Read the supplied reference or view the supplied frames, and identify how it teaches. Build original drawings and lettering for the chosen topic.
+## Write visual beats
 
-## Write the visual beats first
+Plan the sequence using [visual storytelling and direction](visual-storytelling.md). Create original drawings for this topic. For each beat decide what the learner wonders, which object changes, what to infer and what must stay visible. Start at the event. In a retry lesson the shopper taps once, the receipt appears, the response goes missing and the same request returns. The learner can distinguish two attempts from two committed orders by watching the receipt IDs.
 
-For each beat note what the learner is wondering, what appears or changes, what the viewer should infer, and what needs to stay on screen. Start where the story starts. For a retry lesson that might be the moment a shopper taps an order button. Build the rest of the architecture as it becomes relevant. An outline of system components alone gives no reason for the camera or the objects to move.
+Follow a visible anchor through a move or pan. Keep enough context to recognize the origin and destination. Let the audience read the result before changing the viewport. Use the camera when following an event would otherwise be difficult. For worked examples of Korean strokes, moving objects, camera and captions, inspect `examples/whiteboard/` in the checkout.
 
-Give the learner a visual anchor to follow, such as the same request envelope, order number, or key. Show movement when the object actually changes location or state. Use the viewport to stay on the relevant event, pan from a known origin to a meaningful destination, and hold after the reveal so the learner can read it. Keep enough of the existing scene or an identifying mark to preserve continuity through a pan.
+## Draw the lesson
 
-## Draw and time the lesson
-
-- Draw the focal illustrations and hand-written keywords as ordered centerline pen paths. Run Excalimate `drawProgress` on the underlying line points. Stagger each stroke in writing order so bends and multi-stroke Hangul actually form under the pen. Use real freehand or compatible single-line glyph data where available and clear the license before reuse. A text box fading or a mask sliding across a font can serve as a supporting reveal, but report it accurately.
-- Put captions and longer text in editable type, following the user's Hangul and Latin typefaces. Keep short handwriting on the board and full sentences in captions or notes. If a handwritten keyword must remain editable as text for PowerPoint, retain its typed counterpart in the editable still, notes, or transcript.
-- Write, draw, move, hold, and transition in the order the explanation is delivered. Draw direction arrows from origin to destination. Use brief highlights for conclusions and give different semantic roles consistent colors. Keep the terminal view legible.
-- Use `examples/whiteboard/` to inspect a worked example of original SVG pen paths projected from an Excalimate timeline. The existing sample includes sequenced Korean strokes, moving request objects, pan/zoom, and captions. A different topic gets its own drawings and beat sheet.
-
-## Review and export choices
-
-Finish one representative continuous sequence before applying the treatment to a long deck. Use review feedback on the illustration detail, lettering, and the purpose of each camera move to set the design bar. Play it at normal speed, check an intermediate drawing frame, confirm a moving object retains its meaning, and compare the camera during movement and after the hold. Include seeking and captions. Default to pen sound without narration in Sketch; honor a request for silence. For letterforms that do not match the chosen handwriting face, keep the real glyph and draw its underline. Open the source animation in Excalimate as well when editing there is part of the handoff.
-
-For PowerPoint, follow [native ink](native-ink.md) to preserve editability, pen direction, drawing order and recorded sound. Review motion in the desktop slide show after export.
-
+- Represent focal illustrations and ink accents as ordered centerline pen paths. Animate Excalimate `drawProgress` on the underlying points. Stagger strokes in plausible writing order. Keep specified lettering as actual text. If the user explicitly wants letters drawn stroke by stroke, use approved handwriting samples or licensed single-line glyphs, compare the result with the selected typeface and flag any substitution. Describe a text fade or masked image accurately if used.
+- Keep short keywords on the board, longer copy in editable captions or notes. Keep an editable text counterpart for any drawn word. Use the [mode's typefaces](visual-modes.md) and retain transcripts and any required license credits.
+- Draw arrows from the origin to the destination. Keep the stable anchor visible across successive reveals. Synchronize highlights to conclusions and hold a readable terminal view. For a long lesson, finish and play one representative sequence before propagating its treatment. Use [browser review](review.md) and open the source animation in Excalimate when editor use is part of the handoff.
 
 ## Recorded pen audio
 
-Import `penTrack(frames, targets, fps = 30)` from the skill's `scripts/pen-track.mjs`. The result is a mono PCM WAV buffer. Each frame is an array containing the camera state and an array of [opacity, drawProgress] pairs in target order. A rising drawProgress on a visible ink line, arrow or freedraw target supplies the contact interval. Tag filled paint regions with `customData.filled`. Use the actual playback frame rate. Retain the recording credit next to exported media. For a sound-only revision compare the old and new scene geometry and frame sequence, then play the downloaded HTML, test mute and slide changes, and verify silence during the final hold.
+Sketch defaults to recorded pen sound without narration. Honor requests for silence. Import `penTrack(frames, targets, fps = 30)` from [pen-track.mjs](../scripts/pen-track.mjs). It returns a mono PCM WAV buffer. Each frame is `[camera, properties]`. Each target's properties begin with `[opacity, drawProgress]` in the same order as the targets. Use the actual playback rate. Growing visible line, arrow and freedraw targets supply contact intervals. Tag filled paint with `customData.filled`. The audio helper does not resolve occlusion or viewport clipping. Avoid drawing offscreen and filter out masked or off-camera contact before rendering the WAV. For a silent Sketch build, omit the WAV and its player controls and verify that no playback or export step expects audio. Check that pen lifts, text fades, camera moves alone and reading holds stay silent.
+
+Embed the track in downloadable HTML with a mute control. Keep the WAV and [recording credit](../assets/pen-paper/SOURCE.txt) with the release inputs. For a sound-only revision preserve artwork, camera, captions and timing. Compare the old and new scene geometry and frame sequences, then test playback, mute, seeking, page changes and the final hold.

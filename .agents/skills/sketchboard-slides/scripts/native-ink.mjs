@@ -9,7 +9,9 @@ export function planStroke(points, startMs, durationMs) {
     const distance = Math.hypot(dx,dy);
     if (!distance) continue;
     const x = last[0]-run[0][0], y = last[1]-run[0][1];
-    if (travel>6 && (x*dx+y*dy < .6*Math.hypot(x,y)*distance || travel>92)) {
+    // Keep nearby curve samples together, but split even a short stroke when it doubles back.
+    const turnLimit = travel > 6 ? .6 : -.6;
+    if (travel > 92 || x*dx+y*dy < turnLimit*Math.hypot(x,y)*distance) {
       runs.push({points:run,length:travel}); run=[last]; travel=0;
     }
     run.push(end); travel+=distance;

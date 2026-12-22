@@ -2,7 +2,6 @@
 
 **Sketch is the default** for whiteboard lessons. Request **Formal** for a presentation using intact product icons, conventional typography and quiet transitions. Ask for both to compare the same lesson in the browser. See the [visual mode guide](.agents/skills/sketchboard-slides/references/visual-modes.md). The included Korean handwriting font is [Nanum Pen Script](assets/nanum-pen/OFL.txt), licensed under the SIL Open Font License.
 
-
 A Windows-first Codex skill for turning technical concepts into hand-drawn explainers, reviewing the animation in a browser, and producing an editable PowerPoint after the user approves the reviewed revision.
 
 ## Get started on Windows
@@ -16,7 +15,7 @@ cd sketchboard-slides
 
 Follow [Windows setup](#windows-setup) once to build the local tools and connect Excalimate. Start a fresh Codex chat in this project and invoke `$sketchboard-slides`.
 
-Sketch reviews use recorded pen-on-paper sound, synchronized to drawing strokes, with a mute control and silent reading holds. The skill includes the [recording credit and CC0 terms](.agents/skills/sketchboard-slides/assets/pen-paper/SOURCE.txt) and the [local audio renderer](.agents/skills/sketchboard-slides/scripts/pen-track.mjs). Korean emphasis uses Nanum Pen Script when hand-drawn strokes cannot reproduce the intended letterform; the underline can carry the writing motion.
+Sketch reviews use recorded pen-on-paper sound, synchronized to drawing strokes, with a mute control and silent reading holds. The skill includes the [recording credit and CC0 terms](.agents/skills/sketchboard-slides/assets/pen-paper/SOURCE.txt) and the [local audio renderer](.agents/skills/sketchboard-slides/scripts/pen-track.mjs). Use real Nanum Pen Script glyphs for Korean headlines and keywords, with Segoe Print for Latin and numerals. Animate a separate underline or bracket to preserve each letterform.
 
 ## Start a project
 
@@ -26,9 +25,29 @@ Open this checkout in Codex and invoke `$sketchboard-slides`. Give it the subjec
 
 The skill researches the topic, drafts editable Excalidraw scenes, animates them with Excalimate, and submits a browser preview. Revisions can return to any earlier stage. Explicit approval of that revision unlocks PowerPoint export and desktop playback checks.
 
+## Visual storytelling and motion
+
+The [direction guide](.agents/skills/sketchboard-slides/references/visual-storytelling.md) shows how to study an entire reference video, inspect a specific transition and turn the findings into an original shot sheet. Carry a recognizable object from the opening question through a visible exception and its resolution.
+
+In [The journey of book 42](examples/return-desk/revisions/v5/review.html), a return scan leaves a puzzle. The screen says the book was returned, yet its shelf is empty. Follow the yellow book from cart to shelf and watch the second scan confirm its location. Open the downloaded HTML in Edge or Chrome and select **Play from start**. The [storyboard](examples/return-desk/storyboard.mjs) keeps all parts of the book together during travel. Its camera closes in on the empty slot and returns to the wide view.
+
+![The yellow book travels from a cart to the gap between books 41 and 43](examples/return-desk/revisions/v5/in-transit.png)
+
+After [Windows setup](#windows-setup), rebuild the two scenes in a new revision. The last two commands use a local Playwright installation and a Chromium browser. See [review options](.agents/skills/sketchboard-slides/references/review.md) for paths and the limits of automated checks.
+
+```powershell
+node scripts/test-camera-track.mjs
+node examples/fabric/build-review.mjs v6 return-desk
+$rev = 'examples/return-desk/revisions/v6'
+node .agents/skills/sketchboard-slides/scripts/review-frames.mjs $rev --motion --mobile
+node .agents/skills/sketchboard-slides/scripts/check-lettering.mjs $rev
+```
+
+The [camera and object guide](.agents/skills/sketchboard-slides/references/workflow.md#direct-the-camera) explains how to use `shots` and `moves` in new scenes. The web player and Excalimate support both tracks. The flat PowerPoint inputs keep the final layout. Recreate motion separately for an approved PowerPoint release.
+
 ## Sketch reference
 
-Open the [three-slide duplicate order lesson (v6)](examples/duplicate-orders/revisions/v6/review.html) locally to see the default sketch treatment and hear the recorded pen sound. Rebuild a new revision with `node examples/fabric/build-review.mjs v7 duplicate-orders`.
+Open the archived [three-slide duplicate order lesson (v6)](examples/duplicate-orders/revisions/v6/review.html) locally to see an earlier sketch treatment. For current playback and pen audio, use the book example above. Rebuild a new revision with `node examples/fabric/build-review.mjs v7 duplicate-orders`.
 
 Sketch PowerPoint releases use editable stroke segments, directional Wipes and a separate pen audio track. Text and shape edits appear in the slide show. See the [native PowerPoint ink guide](.agents/skills/sketchboard-slides/references/native-ink.md).
 
@@ -36,10 +55,11 @@ Sketch PowerPoint releases use editable stroke segments, directional Wipes and a
 
 | Example | Preview and sources | Verified |
 | --- | --- | --- |
+| The journey of book 42 | [23-second review](examples/return-desk/revisions/v5/review.html) · [Source](examples/return-desk/storyboard.mjs) | Two scenes with English lettering, an animated book, camera moves and recorded pen audio. Tested in Edge. |
 | Duplicate orders after a retry | [60-second whiteboard review](examples/whiteboard/revisions/v6/review.html) · [Still preview](examples/whiteboard/revisions/v6/preview.jpg) · [Editable animation](examples/whiteboard/revisions/v6/whiteboard.excanim) | Korean handwriting draws stroke by stroke. A request, receipts, and camera move across one board. [Full Edge playback](examples/whiteboard/revisions/v6/full-playback.json) |
 | Microsoft Fabric storage | [Five-slide review](examples/fabric/revisions/v5/review.html) · [Editable source scenes](examples/fabric/revisions/v5/scenes) | Rendered review, camera moves, SVG preflight, and animation configuration. [Browser checks](examples/fabric/revisions/v5/validation/edge-review.json) |
 
-The examples use Korean lettering and captions. Clone this repository or download a review HTML file, then open it locally in Edge or Chrome. GitHub displays HTML as source. Both reviews are self-contained; no server or subscription is required to watch them.
+The earlier examples use Korean lettering and captions. Clone this repository or download a review HTML file, then open it locally in Edge or Chrome. GitHub displays HTML as source. The browser examples play locally without a server or subscription.
 
 ## Windows setup
 
@@ -119,7 +139,7 @@ The workflow runs locally without paid APIs or hosted rendering. This repository
 
 ## Windows font setup
 
-On Windows run the bundled `scripts/ensure-fonts.ps1 -Mode Sketch` before authoring and PowerPoint export. Use `-Mode Formal` for formal decks. The example builder runs this automatically. Sketch uses Nanum Pen for Korean and Segoe Print for Latin text and numbers. Formal uses Malgun Gothic and Arial. The installer checks the installed families and registers missing fonts for the current Windows user. Nanum Pen ships with its OFL license. For missing Microsoft fonts, use `-LicensedFontDirectory` with an authorized local Windows font source. Restart an already-open PowerPoint instance if its font picker is stale. Run the same check on the playback PC.
+On Windows run the bundled `.agents/skills/sketchboard-slides/scripts/ensure-fonts.ps1 -Mode Sketch` before authoring and PowerPoint export. Use `-Mode Formal` for formal decks. The example builder runs this automatically. Sketch uses Nanum Pen for Korean and Segoe Print for Latin text and numbers. Formal uses Malgun Gothic and Arial. The installer checks the installed families and registers missing fonts for the current Windows user. Nanum Pen ships with its OFL license. For missing Microsoft fonts, use `-LicensedFontDirectory` with an authorized local Windows font source. Restart an already-open PowerPoint instance if its font picker is stale. Run the same check on the playback PC.
 
 From the repository root, check the presentation PC with:
 

@@ -65,14 +65,28 @@
   const time = document.querySelector('#time');
   const elapsed = document.querySelector('#elapsed');
   const sources = document.querySelector('#sources');
-  let current, svg, groups, animation;
+  const summary = document.querySelector('#mobile-summary');
+  const english = document.documentElement.lang === 'en';
+  const labels = english
+    ? { play: 'Play from start', resume: 'Resume', pause: 'Pause', on: 'Pen sound on', off: 'Pen sound off', unit: 's' }
+    : { play: '처음부터 재생', resume: '이어서 재생', pause: '일시정지', on: '펜 소리 켜짐', off: '펜 소리 꺼짐', unit: '초' };
+  if (english) {
+    document.querySelector('header span').textContent = 'Review __REVIEW_VERSION__';
+    nav.setAttribute('aria-label', 'Slides');
+    time.setAttribute('aria-label', 'Animation time');
+    full.textContent = 'Show result';
+    document.querySelector('details summary').textContent = 'Sources for this page';
+    document.querySelector('#hint').textContent = 'Select a scene to play from there. Drag the timeline to inspect a moment.';
+  }
+  let current, currentIndex, svg, groups, animation, takeawayGroup;
   let playing = false;
   const sound=document.querySelector('#sound'), audio=new Audio();
+  sound.textContent = labels.on;
   let audible=true, nib;
   sound.addEventListener('click',()=>{
     audible=!audible; audio.muted=!audible;
     sound.setAttribute('aria-pressed',String(audible));
-    sound.textContent=audible?'펜 소리 켜짐':'펜 소리 꺼짐';
+    sound.textContent=audible ? labels.on : labels.off;
   });
   function makeSvg(name,attrs,parent){
     const el=document.createElementNS('http://www.w3.org/2000/svg',name);
@@ -97,13 +111,14 @@
     const [camera, props] = current.frames[index];
     svg.setAttribute('viewBox', camera.join(' '));
     if(nib) nib.style.display='none';
-    function pointAt(node,len,t){
+    function pointAt(node,len,t,dx=0,dy=0){
       if(!nib||t<=0||t>=1)return;
       const p=node.getPointAtLength(len*t);
-      nib.style.display='';nib.setAttribute('transform',`translate(${p.x} ${p.y})`);
+      nib.style.display='';nib.setAttribute('transform',`translate(${p.x+dx} ${p.y+dy})`);
     }
     groups.forEach(({ group, paths, mask }, i) => {
-      const [opacity, progress] = props[i];
+      const [opacity, progress, dx, dy] = props[i];
+      if (dx !== undefined) group.setAttribute('transform', `translate(${dx} ${dy})`);
       group.style.opacity = progress === 0 ? 0 : opacity;
       const image = group.firstElementChild;
       if (image?.tagName === 'image') {
@@ -114,42 +129,51 @@
           mask.brush.style.strokeDasharray=mask.len;
           mask.brush.style.strokeDashoffset=(1-opacity)*mask.len;
           image.style.visibility=opacity===0?'hidden':'visible';
-          pointAt(mask.brush,mask.len,opacity);
+          pointAt(mask.brush,mask.len,opacity,dx,dy);
         }else image.style.clipPath = `inset(0 ${100 * (1-opacity)}% 0 0) fill-box`;
       }
       paths.forEach(({ node, length }) => {
-        if(group.id.includes('-pen-') || group.id.includes('-contour-') || group.id.includes('-motif-')) pointAt(node,length,progress);
+        if(group.id.includes('-pen-') || group.id.includes('-contour-') || group.id.includes('-motif-')) pointAt(node,length,progress,dx,dy);
         node.style.strokeDasharray = progress === 1 ? '' : length;
         node.style.strokeDashoffset = progress === 1 ? '' : (1 - progress) * length;
       });
     });
+    // Keep the caption's space reserved while the on-board conclusion is still hidden.
+    summary.style.opacity = takeawayGroup?.style.opacity || '1';
+    summary.style.visibility = summary.style.opacity === '0' ? 'hidden' : 'visible';
     time.value = index;
-    elapsed.value = `${(index / 30).toFixed(1)}초 / ${(Number(time.max) / 30).toFixed(1)}초`;
+    elapsed.value = `${(index / 30).toFixed(1)}${labels.unit} / ${(Number(time.max) / 30).toFixed(1)}${labels.unit}`;
   }
   function stop() {
     audio.pause();
     cancelAnimationFrame(animation);
     playing = false;
-    play.textContent = '처음부터 재생';
+    play.textContent = Number(time.value) > 0 && Number(time.value) < Number(time.max) ? labels.resume : labels.play;
   }
   function select(index) {
     stop();
+    currentIndex = index;
     current = slides[index];
     stage.innerHTML = current.svg;
     stage.setAttribute('aria-label', current.title);
     svg = stage.querySelector('svg');
     sound.hidden=!current.pen;
     if(current.pen) audio.src=current.audioData || 'media/'+current.id+'-pen.wav';
-    document.querySelector('#mobile-summary').textContent=current.takeaway || '';
+    summary.textContent = current.takeaway || '';
     groups = [...svg.querySelectorAll(':scope > g')].map((group,i) => ({
       mask:current.pen && !current.finishedArtwork?.includes(group.id) && group.firstElementChild?.tagName==='image' ? pencilMask(group.firstElementChild,i):null,
       group, paths: [...group.querySelectorAll('path[fill="none"]')]
         .map(node => ({ node, length: node.getTotalLength() })),
     }));
+    takeawayGroup = current.takeaway
+      ? groups.findLast(({ group }) => group.querySelector('text')?.textContent === current.takeaway)?.group
+      : undefined;
     nib=current.pen?makeSvg('path',{d:'M0 0 L3 -10 L16 -27 Q19 -29 22 -25 L9 -7 Z',fill:'#e6ae59',stroke:'#473c32','stroke-width':1.5,'pointer-events':'none'},svg):null;
     time.max = current.frames.length - 1;
-    render(Number(time.max));
+    render(0);
+    play.textContent = labels.play;
     [...nav.children].forEach((b, i) => b.setAttribute('aria-current', i === index));
+    sources.closest('details').hidden = !current.sources.length;
     sources.replaceChildren(...current.sources.map(url => {
       const li = document.createElement('li');
       const a = document.createElement('a');
@@ -161,26 +185,38 @@
   slides.forEach((s, i) => {
     const button = document.createElement('button');
     button.textContent = `${s.id} ${s.section}`;
-    button.addEventListener('click', () => select(i));
+    button.addEventListener('click', () => { select(i); startPlayback(); });
     nav.append(button);
   });
-  play.addEventListener('click', () => {
-    if (playing) { stop(); return; }
+  function startPlayback() {
+    const last = current.frames.length - 1;
+    const initial = Number(time.value) >= last ? 0 : Number(time.value);
+    render(initial);
     playing = true;
-    play.textContent = '정지';
-    if(current.pen){audio.currentTime=0;audio.play().catch(()=>{});}
-    const start = performance.now();
-    render(0);
+    play.textContent = labels.pause;
+    if (current.pen) {
+      audio.currentTime = initial / 30;
+      audio.play().catch(() => {});
+    }
+    let started;
     function tick(now) {
-      const next = Math.min(Number(time.max), Math.floor((now - start) * 30 / 1000));
-      render(next);
-      if (next < Number(time.max)) animation = requestAnimationFrame(tick);
-      else stop();
+      started ??= now;
+      const frame = Math.min(last, initial + Math.max(0, Math.floor((now - started) * 30 / 1000)));
+      render(frame);
+      if (frame < last) {
+        animation = requestAnimationFrame(tick);
+      } else if (currentIndex + 1 < slides.length) {
+        select(currentIndex + 1);
+        startPlayback();
+      } else {
+        stop();
+      }
     }
     animation = requestAnimationFrame(tick);
-  });
-  full.addEventListener('click', () => { stop(); render(Number(time.max)); });
-  time.addEventListener('input', () => { stop(); render(Number(time.value)); });
+  }
+  play.addEventListener('click', () => playing ? stop() : startPlayback());
+  full.addEventListener('click', () => { render(Number(time.max)); stop(); });
+  time.addEventListener('input', () => { render(Number(time.value)); stop(); });
   select(0);
   }
 </script>

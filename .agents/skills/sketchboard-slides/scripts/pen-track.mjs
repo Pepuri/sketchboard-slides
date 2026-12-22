@@ -9,7 +9,8 @@ export function penTrack(frames, targets, fps = 30) {
   const source=readFileSync(new URL('../assets/pen-paper/writing.s16le',import.meta.url));
   const n=source.length/2;
   const active=frames.map(([,props],f)=>f>0 && targets.some((el,i)=>
-    (['line','arrow','freedraw'].includes(el.type)) && !el.customData?.filled && (el.opacity ?? 100)>0 && props[i][0]>0 &&
+    !el.isDeleted && ['line','arrow','freedraw'].includes(el.type) &&
+    !el.customData?.filled && (el.opacity ?? 100)>0 && props[i][0]>0 &&
     props[i][1]-frames[f-1][1][i][1]>.0002));
   let offset=0,stroke=0;
   for(let f=1;f<active.length;){
