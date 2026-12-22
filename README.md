@@ -1,6 +1,6 @@
 # Sketchboard Slides
 
-**Sketch is the default** for whiteboard lessons. Request **Formal** for a presentation using intact product icons, conventional typography and quiet transitions. Ask for both to compare the same lesson in the browser. See the [visual mode guide](.agents/skills/sketchboard-slides/references/visual-modes.md). The included Korean handwriting font is [Nanum Pen Script](assets/nanum-pen/OFL.txt), licensed under the SIL Open Font License.
+Choose **Formal** for conventional presentations, **Hybrid** for technical training with handwritten explanations, or **Sketch** for a full whiteboard. See the [visual mode guide](.agents/skills/sketchboard-slides/references/visual-modes.md). The included Korean handwriting font is [Nanum Pen Script](assets/nanum-pen/OFL.txt), licensed under the SIL Open Font License.
 
 A Windows-first Codex skill for turning technical concepts into hand-drawn explainers, reviewing the animation in a browser, and producing an editable PowerPoint after the user approves the reviewed revision.
 
@@ -15,7 +15,7 @@ cd sketchboard-slides
 
 Follow [Windows setup](#windows-setup) once to build the local tools and connect Excalimate. Start a fresh Codex chat in this project and invoke `$sketchboard-slides`.
 
-Sketch reviews use recorded pen-on-paper sound, synchronized to drawing strokes, with a mute control and silent reading holds. The skill includes the [recording credit and CC0 terms](.agents/skills/sketchboard-slides/assets/pen-paper/SOURCE.txt) and the [local audio renderer](.agents/skills/sketchboard-slides/scripts/pen-track.mjs). Use real Nanum Pen Script glyphs for Korean headlines and keywords, with Segoe Print for Latin and numerals. Animate a separate underline or bracket to preserve each letterform.
+Hybrid and Sketch reviews use recorded pen-on-paper sound, synchronized to drawing strokes, with a mute control and silent reading holds. The skill includes the [recording credit and CC0 terms](.agents/skills/sketchboard-slides/assets/pen-paper/SOURCE.txt) and the [local audio renderer](.agents/skills/sketchboard-slides/scripts/pen-track.mjs). Handwritten text uses real Nanum Pen Script glyphs for Korean and Segoe Print for Latin and numerals. Animate a separate underline or bracket to preserve each letterform.
 
 ## Start a project
 
@@ -24,6 +24,18 @@ Open this checkout in Codex and invoke `$sketchboard-slides`. Give it the subjec
 > Use $sketchboard-slides to teach new data engineers the difference between change data capture and full loads. Build the first illustrated scene for browser review. Use my PowerPoint template for the final deck.
 
 The skill researches the topic, drafts editable Excalidraw scenes, animates them with Excalimate, and submits a browser preview. Revisions can return to any earlier stage. Explicit approval of that revision unlocks PowerPoint export and desktop playback checks.
+
+## Three modes in one lesson
+
+| Mode | Title, body and figures | Instructor notes and diagram labels |
+| --- | --- | --- |
+| Formal | Malgun Gothic and Arial | Printed, with restrained reveals and silent playback |
+| Hybrid | Malgun Gothic and Arial | Nanum Pen Script and Segoe Print for questions, actions and annotations |
+| Sketch | Nanum Pen Script and Segoe Print | Handwritten labels and animated ink throughout |
+
+In Hybrid, a question at the top of the page stays printed. A question next to a drawing can look like the instructor just wrote it. Keep exact values, UI labels and procedure steps easy to read. Choose a whole-page exception for a formal table or a full sketch.
+
+[See the role mapping](.agents/skills/sketchboard-slides/references/workflow.md#mix-print-and-handwriting) and the [three-page comparison source](examples/lettering-modes/storyboard.mjs). After setup, run `node examples/fabric/build-review.mjs v1 lettering-modes` to see one scene in all three modes. Use a new revision number for later builds.
 
 ## Visual storytelling and motion
 
@@ -139,7 +151,7 @@ The workflow runs locally without paid APIs or hosted rendering. This repository
 
 ## Windows font setup
 
-On Windows run the bundled `.agents/skills/sketchboard-slides/scripts/ensure-fonts.ps1 -Mode Sketch` before authoring and PowerPoint export. Use `-Mode Formal` for formal decks. The example builder runs this automatically. Sketch uses Nanum Pen for Korean and Segoe Print for Latin text and numbers. Formal uses Malgun Gothic and Arial. The installer checks the installed families and registers missing fonts for the current Windows user. Nanum Pen ships with its OFL license. For missing Microsoft fonts, use `-LicensedFontDirectory` with an authorized local Windows font source. Restart an already-open PowerPoint instance if its font picker is stale. Run the same check on the playback PC.
+On Windows run the bundled `.agents/skills/sketchboard-slides/scripts/ensure-fonts.ps1 -Mode Sketch` before authoring and PowerPoint export. Use `-Mode Formal` for formal decks or `-Mode Hybrid` to check all four primary families. The example builder runs this automatically. Sketch uses Nanum Pen for Korean and Segoe Print for Latin text and numbers. Formal uses Malgun Gothic and Arial. The installer checks the installed families and registers missing fonts for the current Windows user. Nanum Pen ships with its OFL license. For missing Microsoft fonts, use `-LicensedFontDirectory` with an authorized local Windows font source. Restart an already-open PowerPoint instance if its font picker is stale. Run the same check on the playback PC.
 
 From the repository root, check the presentation PC with:
 

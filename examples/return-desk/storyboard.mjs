@@ -22,10 +22,10 @@ function scene(shelved) {
     steps[id] = at;
     inkDurations[id] = duration;
   }
-  function label(x, baseline, text, fontSize, strokeColor = ink, at = 0, bold = false) {
+  function label(x, baseline, text, fontSize, strokeColor = ink, at = 0, bold = false, textRole = 'label') {
     add('label', {type: 'text', x, y: baseline - fontSize, text, fontFamily: 2, fontSize,
       width: Math.min(1270 - x, text.length * fontSize * .82), height: fontSize * 1.4,
-      strokeColor, customData: {bold}}, at, 270);
+      strokeColor, customData: {bold, textRole}}, at, 270);
   }
   function mark(points, color, width, at, duration, kind) {
     const [x, y] = points[0], filled = kind === 'paint';
@@ -58,11 +58,11 @@ function scene(shelved) {
   }
 
   // The clock and the yellow cover identify the time and the single physical copy.
-  label(74,104,title,40,ink,0,true);
+  label(74,104,title,40,ink,0,true,'title');
   shape(ring(1050,86,24),paper,blue,2.8);
   pen([[1050,86],[1039,85]],blue,3);
   pen([[1050,86],shelved ? [1050,104] : [1065,77]],teal,3);
-  label(1092,98,shelved ? '9:30' : '9:10',26,blue);
+  label(1092,98,shelved ? '9:30' : '9:10',26,blue,0,false,'number');
   pen([[76,130],[153,127],[230,129],[286,125]],gold,8,0,230,true);
   for (const [x,w] of [[62,354],[465,286],[851,355]]) {
     paint([[x,503],[x+26,492],[x+w-15,494],[x+w,502],[x+w-54,510],[x+51,511]],shadow);
@@ -82,7 +82,7 @@ function scene(shelved) {
   shape([[97,240],[280,238],[279,316],[96,317]],paper,blue,2);
   pen([[181,326],[196,326]],blue,2);
   tick(109,278,shelved ? 0 : 1570);
-  label(144,287,'Returned',20,teal,shelved ? 0 : 1850,true);
+  label(144,287,'Returned',20,teal,shelved ? 0 : 1850,true,'ui');
 
   // Cart frame, wheels, and two unrelated books shown on both pages.
   for (const x of [515,689]) {
@@ -112,7 +112,7 @@ function scene(shelved) {
     const y = 392-h;
     shape([[x,y],[x+w-1,y-1],[x+w,392],[x,392]],fill,ink,2.6);
     pen([[x+5,y+11],[x+w-5,y+10]],blue,2);
-    if (id) label(x+3,379,String(id),14,ink,0,true);
+    if (id) label(x+3,379,String(id),14,ink,0,true,'number');
     else pen([[x+4,375],[x+w-4,375]],paper,7);
   }
   for (let i=0;i<4;i++) pen([[1130+i*10,488],[1136+i*10,478]],warm,2);
@@ -131,7 +131,7 @@ function scene(shelved) {
     gold,ink,3.5,0,475);
   pen([[x+8,253],[x+9,386]],red,2.5,0,170);
   paint([[x+45,248],[x+57,248],[x+57,268],[x+51,262],[x+45,269]],red,0);
-  label(x+15,301,'42',25,ink,0,true);
+  label(x+15,301,'42',25,ink,0,true,'number');
   paint([[x+12,313],[x+60,313],[x+60,346],[x+12,346]],paper,0);
   for (const [i,w] of [[16,2],[21,3],[27,1],[31,2],[36,4],[41,1],[46,3],[51,1],[55,2]]) {
     paint([[x+i,318],[x+i+w,318],[x+i+w,341],[x+i,341]],ink,0);
@@ -148,15 +148,15 @@ function scene(shelved) {
     pen([[1009,295],[1019,286],[1032,286],[1038,295],[1041,307],[1025,319],[1024,331]],
       red,5,4300,470,true);
     pen([[1024,347],[1025,348]],red,7,4850,100);
-    label(948,469,'Empty slot',22,red,5100,true);
+    label(948,469,'Empty slot',22,red,5100,true,'diagram');
   } else {
     // The same shelf and cart anchor a match cut. Trace the handoff, then scan.
     pen([[838,328],[897,331],[969,330],[1045,329]],red,3,3890,550);
     tick(930,458,4670);
-    label(972,469,'Shelved',23,teal,4930,true);
+    label(972,469,'Shelved',23,teal,4930,true,'action');
   }
   const end = shelved ? 7420 : 7180;
-  label(81,638,takeaway,28,ink,end,true);
+  label(81,638,takeaway,28,ink,end,true,'annotation');
   const shots = [
     [0,0,0,1280], [shelved ? 2780 : 2700,0,0,1280],
     [shelved ? 3750 : 3800,426,151,816], [shelved ? 6200 : 5910,426,151,816],

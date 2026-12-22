@@ -1,3 +1,4 @@
+import {lettering, pageMode} from '../../.agents/skills/sketchboard-slides/scripts/lettering.mjs';
 import {cameraTrack, verifyCamera, objectTrack} from '../../.agents/skills/sketchboard-slides/scripts/camera-track.mjs';
 import {planStroke} from '../../.agents/skills/sketchboard-slides/scripts/native-ink.mjs';
 import {penTrack} from './pen-track.mjs';
@@ -27,6 +28,8 @@ assert.match(topic, /^[a-z][a-z0-9-]*$/);
 const example = path.join(root, 'examples', topic);
 const { default: storyboard, mode = 'sketch', language = 'ko', reviewTitle = 'Microsoft Fabric 시각 초안' } =
   await import(pathToFileURL(path.join(example, 'storyboard.mjs')).href);
+for (const page of storyboard) pageMode(mode, page.mode);
+let activeMode = mode;
 if (process.platform === 'win32') {
   execFileSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
     path.join(root, '.agents/skills/sketchboard-slides/scripts/ensure-fonts.ps1'), '-Mode', mode], {stdio: 'inherit'});
@@ -53,11 +56,15 @@ function draw(el) {
   if (artwork[el.id]) return `<image x="${el.x}" y="${el.y}" width="${el.width}" height="${el.height}" href="${artwork[el.id].dataURL}"/>`;
   const { x, y, width, height, strokeColor, strokeWidth, backgroundColor } = el;
   const options = {
-    roughness: mode==='formal'?0:1.1, bowing: mode==='formal'?0:1.3, seed: el.seed, stroke: strokeColor,
+    roughness: activeMode==='formal'?0:1.1, bowing: activeMode==='formal'?0:1.3, seed: el.seed, stroke: strokeColor,
     strokeWidth, fixedDecimalPlaceDigits: 2, fillStyle: 'solid',
   };
   if (el.type === 'text') {
-    return `<text x="${x}" y="${round(y + el.fontSize)}" font-size="${mode==='sketch'?el.fontSize*1.17:el.fontSize}" font-family="${mode==='sketch'?'Segoe Print, Nanum Pen Script, Malgun Gothic':'Arial, Malgun Gothic'}" font-weight="${el.customData?.bold ? 'bold' : 'normal'}" fill="${strokeColor}">${xml(el.text)}</text>`;
+    const type = lettering(activeMode, el.customData);
+    const meta = mode === 'hybrid'
+      ? ` id="label-${xml(el.id)}" data-role="${xml(el.customData?.textRole ?? 'body')}" data-lettering="${type.style}"`
+      : '';
+    return `<text${meta} x="${x}" y="${round(y + el.fontSize)}" font-size="${el.fontSize * type.scale}" font-family="${type.family}" font-weight="${el.customData?.bold ? 'bold' : 'normal'}" fill="${strokeColor}">${xml(el.text)}</text>`;
   }
   if (el.customData?.filled) {
     const points=el.points.map(([a,b])=>[x+a,y+b].join(',')).join(' ');
@@ -109,6 +116,8 @@ await client.connect(transport);
 try {
   const { tools } = await client.listTools();
   for (const spec of storyboard) {
+    activeMode = pageMode(mode, spec.mode);
+    const ink = activeMode !== 'formal';
     const clipEnd = spec.clipEnd ?? 6500;
     artwork = {};
     const files = {};
@@ -207,7 +216,7 @@ try {
         }])),
     };
     let releaseSvg=pptSvg;
-    if(mode==='sketch'){
+    if(ink){
       const nodes=[], cues=[];
       function insert(markup, start, duration, edge){
         if(!start){nodes.push(markup);return;}
@@ -277,7 +286,7 @@ try {
     if (spec.shots != null) verifyCamera(spec.shots, frames);
     if (spec.zoom) assert.ok(frames.some(([camera]) => camera[2] < 1280));
     let audioData;
-    if (mode==='sketch') {
+    if (ink) {
       await mkdir(path.join(dest,'media'),{recursive:true});
       const wav=penTrack(frames,targets);
       audioData='data:audio/wav;base64,'+wav.toString('base64');
@@ -286,7 +295,7 @@ try {
       await writeFile(path.join(dest,'media',spec.key+'-pen.wav'),wav);
     }
     slides.push({ id: spec.key, title: spec.title, section: spec.section, sources: spec.sources,
-      audioData, takeaway: spec.takeaway, finishedArtwork: spec.finishedArtwork ?? [], pen: mode==='sketch', frames, svg: previewSvg });
+      audioData, takeaway: spec.takeaway, finishedArtwork: spec.finishedArtwork ?? [], pen: ink, mode: activeMode, frames, svg: previewSvg });
     results.push({ slide: spec.key, elements: targets.length, fps: 30, durationMs: clipEnd,
       tracks: project.timeline.tracks.length, frames: frames.length, cameraMotion: !!(spec.shots || spec.zoom), movingElements: moving.size });
   }
@@ -296,7 +305,7 @@ try {
 }
 const wrapper = await readFile(new URL('./review-template.html', import.meta.url), 'utf8');
 let template=wrapper;
-if(mode==='sketch'){
+if(mode!=='formal'){
   const font=await readFile(path.join(root,'assets/nanum-pen/NanumPenScript-Regular.ttf'));
   template=template.replace('<style>', `<style>@font-face{font-family:"Nanum Pen Script";src:url(data:font/ttf;base64,${font.toString('base64')}) format("truetype");}`);
   const media=path.join(dest,'media');await mkdir(media,{recursive:true});

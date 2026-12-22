@@ -6,15 +6,33 @@ An installed skill can contain just instructions, assets and helpers. From the p
 
 Keep the storyboard, source links, scene files, animations, browser review and release inputs in a separate topic folder with named revisions. Preserve published or reviewed files and the source needed to reproduce each. A review of an existing HTML file alone can use the [frame helper](../scripts/review-frames.mjs) from either installation.
 
-On Windows run the skill's [font helper](../scripts/ensure-fonts.ps1) before authoring and export. Use `-Mode Sketch` or `-Mode Formal`, adding `-CheckOnly` to inspect without installation. It registers missing families for the current user. Nanum Pen is bundled with the OFL. Use `-LicensedFontDirectory` only with an authorized local source for missing Microsoft fonts. Check the playback PC too. If PowerPoint's font picker is stale, reopen it after saving work.
+On Windows run the skill's [font helper](../scripts/ensure-fonts.ps1) before authoring and export. Use `-Mode Formal`, `-Mode Hybrid` or `-Mode Sketch`, adding `-CheckOnly` to inspect without installation. It registers missing families for the current user. Nanum Pen is bundled with the OFL. Use `-LicensedFontDirectory` only with an authorized local source for missing Microsoft fonts. Check the playback PC too. If PowerPoint's font picker is stale, reopen it after saving work.
 
 ## Choose a route
 
-- **Paginated explanation or eventual native PPTX.** From the checkout, `node examples/fabric/build-review.mjs vN <topic>` reads `examples/<topic>/storyboard.mjs`. Use a lowercase topic slug matching `^[a-z][a-z0-9-]*$`, such as `return-desk`, and an unused revision such as `v1`. Export the scene array as default, with named `mode` (`'sketch'` or `'formal'`) and `reviewTitle`. Use zero-padded page keys in presentation order. Use `language = 'en'` for English review controls. Korean is the default. See `examples/duplicate-orders/storyboard.mjs` for a working shape. The builder uses a 1280 × 720 canvas, 30 fps, milliseconds for `steps`, `inkDurations` and `clipEnd`, and an isolated Excalimate stdio session. A time of zero is static. Include at least one timed reveal per scene. Unfilled lines and arrows receive stroke progress. The other elements use opacity. Set the end after the last effect plus its reading hold. Its player projects camera, opacity, drawing progress and translations. For rotation extend the renderer and compare against the editor.
+- **Paginated explanation or eventual native PPTX.** From the checkout, `node examples/fabric/build-review.mjs vN <topic>` reads `examples/<topic>/storyboard.mjs`. Use a lowercase topic slug matching `^[a-z][a-z0-9-]*$`, such as `return-desk`, and an unused revision such as `v1`. Export the scene array as default, with named `mode` (`'formal'`, `'hybrid'` or `'sketch'`) and `reviewTitle`. Use zero-padded page keys in presentation order. Use `language = 'en'` for English review controls. Korean is the default. See `examples/duplicate-orders/storyboard.mjs` for a working shape. The builder uses a 1280 × 720 canvas, 30 fps, milliseconds for `steps`, `inkDurations` and `clipEnd`, and an isolated Excalimate stdio session. A time of zero is static. Include at least one timed reveal per scene. Unfilled lines and arrows receive stroke progress. The other elements use opacity. Set the end after the last effect plus its reading hold. Its player projects camera, opacity, drawing progress and translations. For rotation extend the renderer and compare against the editor.
 - **Continuous board or video lesson.** Adapt the scene and timing from `examples/whiteboard/` into the topic. Its player includes object travel, chapters and captions. The sample is silent and has no conversion SVGs. Add the [recorded track](whiteboard.md#recorded-pen-audio) for audible Sketch and prepare separate editable conversion inputs if PowerPoint is wanted. Use upstream browser exports for requested MP4 or GIF.
 - **Template or existing PPTX.** Consult the pinned PPT Master skill in `.tools/ppt-master/skills/ppt-master/` for the relevant route. Brand or Style supplies visual rules. Layout or Deck retains required layouts and masters. Use its native edit route for direct edits. Retain the original template. Include it and the ordered inputs in the review digest for that route.
 
 For direct Excalimate work, consult the live `excalimate-local` schemas and `read_me`. Use the relevant pinned guides under `.tools/excalimate/skills/`, starting with `excalimate-core`. Preserve existing work before replacing a scene. Use `create_scene` and `get_scene` for a new editable scene. Prefer managed actions for standard moves and reveals, inspect `get_action_sequence`, and use explicit keyframes for precise stroke timing. Set the clip range, run `validate_project` and save a uniquely named checkpoint. Copy the stdio checkpoint from its configured temporary directory as `.excanim`. Save any subsequent editor changes from the editor. For an offline player, evaluate the actual timeline with `@excalimate/animation-core` and use the same scene geometry.
+
+## Mix print and handwriting
+
+Use `export const mode = 'hybrid'` for a lesson with both kinds of lettering or different modes across pages. On a Hybrid page set `customData.textRole` when creating each editable text element. See the [role table](visual-modes.md#hybrid) and [resolver](../scripts/lettering.mjs). An unmarked label stays printed. The builder keeps its existing Sketch default for storyboards without a declared mode.
+
+```js
+export const mode = 'hybrid';
+heading.customData = { ...heading.customData, textRole: 'title', bold: true };
+prompt.customData = { ...prompt.customData, textRole: 'question' };
+amount.customData = { ...amount.customData, textRole: 'number' };
+product.customData = { ...product.customData, textRole: 'diagram', lettering: 'formal' };
+```
+
+In Hybrid use `customData.lettering` of `formal`, `sketch` or `code` only when the role needs an exception. Split a technical value and a spoken note into separate elements. Set a scene's `mode` to `formal` or `sketch` for a whole-page exception within a Hybrid deck. Formal pages play silently. Hybrid and Sketch pages share the ink renderer. Check Consolas separately when using the code role. The font helper checks the four primary families for Hybrid.
+
+The builder writes a unique `label-<element-id>`, the role and the selected lettering into Hybrid SVG text. Keep these IDs intact and distinct from other element IDs. Text is editable in the scene. The browser and conversion SVG use the chosen font stacks. Inspect the actual editing application separately because its font menu may differ.
+
+From the checkout, run `node scripts/test-lettering.mjs` and `node examples/fabric/build-review.mjs v1 lettering-modes` with an unused revision number. The three-page comparison reuses a single drawing. Inspect the clock, title, shelf note and final explanation when switching modes.
 
 ## Direct the camera
 

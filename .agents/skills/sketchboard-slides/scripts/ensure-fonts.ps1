@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [ValidateSet('Sketch','Formal')][string]$Mode = 'Sketch',
+    [ValidateSet('Sketch','Formal','Hybrid')][string]$Mode = 'Sketch',
     [switch]$CheckOnly,
     [string]$LicensedFontDirectory
 )
@@ -8,11 +8,11 @@ $ErrorActionPreference = 'Stop'
 $systemFonts = Join-Path $env:WINDIR 'Fonts'
 $userFonts = Join-Path $env:LOCALAPPDATA 'Microsoft/Windows/Fonts'
 $key = 'HKCU:\Software\Microsoft\Windows NT\CurrentVersion\Fonts'
-$required = if ($Mode -eq 'Sketch') {
-    @(@('Nanum Pen','NanumPenScript-Regular.ttf'), @('Segoe Print','segoepr.ttf'))
-} else {
-    @(@('Malgun Gothic','malgun.ttf'), @('Arial','arial.ttf'))
-}
+$hand = @(@('Nanum Pen','NanumPenScript-Regular.ttf'), @('Segoe Print','segoepr.ttf'))
+$print = @(@('Malgun Gothic','malgun.ttf'), @('Arial','arial.ttf'))
+$required = $hand
+if ($Mode -eq 'Formal') { $required = $print }
+if ($Mode -eq 'Hybrid') { $required = $print + $hand }
 Add-Type -AssemblyName System.Drawing
 function Has-Family($name) {
     $collection = New-Object System.Drawing.Text.InstalledFontCollection

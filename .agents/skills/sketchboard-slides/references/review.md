@@ -26,6 +26,8 @@ node .agents/skills/sketchboard-slides/scripts/check-lettering.mjs $rev
 
 The [lettering check](../scripts/check-lettering.mjs) reports visible SVG text counts, actual platform fonts per page when available and approximate text collisions or clipping in the complete view. Compare the returned families with the chosen mode. A null font list means font inspection was unavailable. Missing fonts can silently change a label's width. Recheck after fixing the font source.
 
+For Hybrid, inspect the per-label `roles` list. Verify the heading and number use print, a teacher's aside uses handwriting and all UI text matches the source. Check adjacent uses of the same word with different roles and confirm any whole-page overrides. Verify both a diagram-heavy page and a practice page. Formal pages in a mixed deck should have neither a pen cursor nor a pen audio control.
+
 Inspect important words individually in the rendered board. The pixel estimate handles simple horizontal SVG text. A drawing of a word, a complex run, a label behind artwork or a cropped transition still needs visual inspection. Compare the real ink with the line-box warnings from frame capture. A clean report alone cannot establish that the selected lettering looks right.
 
 ## Review the sequence

@@ -1,4 +1,4 @@
-"""Finish PPT Master's direction-neutral wipes and embed the sealed audio in sketch releases."""
+"""Restore label fonts, directional wipes and sealed pen audio after native conversion."""
 from pathlib import Path
 from zipfile import ZipFile
 from tempfile import TemporaryDirectory
@@ -19,10 +19,63 @@ def xml(root):
     return ET.tostring(root, encoding="utf-8", xml_declaration=True, standalone=True)
 
 
+def _set_typefaces(node, latin, ea):
+    for props in node.xpath(".//a:rPr | .//a:defRPr | .//a:endParaRPr", namespaces=NS):
+        for tag, family in [("latin", latin), ("ea", ea)]:
+            face = props.find(f"a:{tag}", NS)
+            if face is None:
+                face = ET.Element(f"{{{A}}}{tag}")
+                following = {"ea", "cs", "sym", "hlinkClick", "hlinkMouseOver", "rtl", "extLst"} - {tag}
+                position = next((i for i, child in enumerate(props)
+                                 if ET.QName(child).localname in following), len(props))
+                props.insert(position, face)
+            face.set("typeface", family)
+
+
+def _apply_hybrid_fonts(svg, slide, page):
+    """Match editable text by SVG identity, including repeated words and nested ink groups."""
+    fonts = {}
+    # Only the builder's label-* text on the main canvas belongs to this mapping.
+    # Imported artwork may carry unrelated text inside an image, definition or nested SVG.
+    for label in svg.iter("{http://www.w3.org/2000/svg}text"):
+        name = label.get("id", "")
+        if not name.startswith("label-") or any(
+            parent is not svg and parent.tag != "{http://www.w3.org/2000/svg}g"
+            for parent in label.iterancestors()
+        ):
+            continue
+        if name in fonts:
+            raise ValueError(f"{page}: duplicate SVG label {name}")
+        # The builder writes Latin, Korean, then optional browser fallbacks.
+        stack = [face.strip().strip("'\"") for face in label.get("font-family", "").split(",")]
+        if len(stack) < 2 or not all(stack[:2]):
+            raise ValueError(f"{page}: incomplete font pair for {name}")
+        latin, ea = stack[:2]
+        fonts[name] = (latin, "Nanum Pen" if ea == "Nanum Pen Script" else ea)
+
+    seen = set()
+    for shape in slide.iter(f"{{{P}}}sp"):
+        props = shape.find("p:nvSpPr/p:cNvPr", NS)
+        name = props.get("name") if props is not None else None
+        if name not in fonts:
+            continue
+        if name in seen:
+            raise ValueError(f"{page}: duplicate native label {name}")
+        body = shape.find("p:txBody", NS)
+        if body is None or body.find(".//a:rPr", NS) is None:
+            raise ValueError(f"{page}: missing editable text for {name}")
+        _set_typefaces(body, *fonts[name])
+        seen.add(name)
+    if missing := sorted(fonts.keys() - seen):
+        raise ValueError(f"{page}: missing native labels {', '.join(missing)}")
+
+
 def finish_native_ink(project, deck):
     config = json.loads((project / "animations.json").read_text(encoding="utf-8"))["slides"]
     pages = sorted((project / "svg_output").glob("*.svg"))
-    if not any(any(k.startswith("ink-") for k in s.get("groups", {})) for s in config.values()):
+    mode = project / "font-mode.txt"
+    hybrid = mode.is_file() and mode.read_text(encoding="utf-8-sig").strip().casefold() == "hybrid"
+    if not hybrid and not any(any(k.startswith("ink-") for k in s.get("groups", {})) for s in config.values()):
         return
     changes = {}
     with TemporaryDirectory(dir=deck.parent) as tmp:
@@ -31,20 +84,19 @@ def finish_native_ink(project, deck):
             types = ET.fromstring(src.read("[Content_Types].xml"))
             for index, page in enumerate(pages, 1):
                 cues = config.get(page.stem, {}).get("groups", {})
-                if not cues or not all(k.startswith("ink-") for k in cues):
+                ink = bool(cues) and all(k.startswith("ink-") for k in cues)
+                if not hybrid and not ink:
                     continue
                 filename = f"ppt/slides/slide{index}.xml"
                 root = ET.fromstring(src.read(filename))
-                for props in root.xpath(".//a:rPr | .//a:defRPr | .//a:endParaRPr", namespaces=NS):
-                    for tag, family in [("latin", "Segoe Print"), ("ea", "Nanum Pen")]:
-                        face = props.find(f"a:{tag}", NS)
-                        if face is None:
-                            face = ET.Element(f"{{{A}}}{tag}")
-                            following = {"ea", "cs", "sym", "hlinkClick", "hlinkMouseOver", "rtl", "extLst"} - {tag}
-                            position = next((i for i, child in enumerate(props)
-                                             if ET.QName(child).localname in following), len(props))
-                            props.insert(position, face)
-                        face.set("typeface", family)
+                if hybrid:
+                    svg = ET.fromstring(page.read_bytes(), ET.XMLParser(resolve_entities=False))
+                    _apply_hybrid_fonts(svg, root, page.stem)
+                    if not ink:
+                        changes[filename] = xml(root)
+                        continue
+                else:
+                    _set_typefaces(root, "Segoe Print", "Nanum Pen")
                 shapes = root.xpath(".//p:cNvPr", namespaces=NS)
                 names = {el.get("id"): el.get("name") for el in shapes}
                 effects = root.xpath('.//p:cTn[@presetClass="entr"]', namespaces=NS)

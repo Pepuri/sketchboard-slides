@@ -64,7 +64,12 @@ function inspect(svg) {
     if (clipped) flags.push({ issue: 'ink beyond slide', text });
     for (const j of hits) flags.push({ issue: 'overlapping ink', text, other: labels[j].textContent });
   });
-  return { visible, flags };
+  const roles = visible.flatMap(index => {
+    const el = labels[index];
+    if (!el.dataset.lettering) return [];
+    return [{index, id: el.id, role: el.dataset.role, style: el.dataset.lettering, text: el.textContent}];
+  });
+  return { visible, flags, roles };
 }
 
 const browser = await chromium.launch({ executablePath, headless: true, args: ['--mute-audio'] });
@@ -89,19 +94,32 @@ try {
       document.querySelector('#stage svg').getBoundingClientRect();
       await document.fonts.ready;
     }, index);
-    const { visible, flags } = await page.locator('#stage svg').first().evaluate(inspect);
+    const { visible, flags, roles } = await page.locator('#stage svg').first().evaluate(inspect);
     let fonts = null;
     if (documentId) try {
       const { nodeIds } = await session.send('DOM.querySelectorAll', { nodeId: documentId, selector: '#stage svg text' });
       const used = new Map();
       for (const i of visible) {
         const result = await session.send('CSS.getPlatformFontsForNode', { nodeId: nodeIds[i] });
+        const label = roles.find(r => r.index === i);
+        if (label) {
+          label.fonts = result.fonts.map(f => f.postScriptName || f.familyName);
+          const names = label.fonts.join(' ').replace(/[ -]/g, '').toLowerCase();
+          const wanted = label.style === 'sketch' ? ['nanumpen', 'segoeprint']
+            : ['malgungothic', label.style === 'code' ? 'consolas' : 'arial'];
+          if ((/[가-힣]/.test(label.text) && !/malgun|맑은고딕/.test(names) && wanted[0] === 'malgungothic') ||
+              (/[가-힣]/.test(label.text) && !/nanumpen|나눔손글씨펜/.test(names) && wanted[0] === 'nanumpen') ||
+              (/[A-Za-z0-9]/.test(label.text) && !names.includes(wanted[1]))) {
+            flags.push({ issue: 'unexpected font for role', id: label.id, role: label.role,
+              style: label.style, fonts: label.fonts });
+          }
+        }
         for (const font of result.fonts) used.set(font.postScriptName || font.familyName,
           { familyName: font.familyName, postScriptName: font.postScriptName || null });
       }
       fonts = [...used.values()];
     } catch { documentId = null; console.warn('Platform font inspection unavailable.'); }
-    pages.push({ page: index + 1, labels: visible.length, fonts, flags });
+    pages.push({ page: index + 1, labels: visible.length, fonts, flags, ...(roles.length ? {roles} : {}) });
   }
   console.log(JSON.stringify({ pages, flags: pages.reduce((n, p) => n + p.flags.length, 0) }, null, 2));
 } finally {
