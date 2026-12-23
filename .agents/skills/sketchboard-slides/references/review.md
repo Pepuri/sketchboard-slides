@@ -2,6 +2,8 @@
 
 For an audit, report findings with page, time, evidence and impact. For a build or requested fix, correct the source and recapture before handoff. Keep the requested scope, especially for a sound-only change.
 
+For [instructor-led ink](instructor-led.md) compare the rendered motion at each click in both HTML and PowerPoint. The frame helper supports the lesson player and samples every click with `--motion`. Check text box width, final word timing and the first silent hold. Compare a native video test with the actual slide show when available.
+
 ## Capture the actual player
 
 For the checkout's paginated and continuous players run the [frame helper](../scripts/review-frames.mjs) from the checkout. Set `$rev` to the folder containing the generated `review.html`. For a standalone skill use its absolute script path.

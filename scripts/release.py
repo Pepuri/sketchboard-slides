@@ -67,6 +67,11 @@ def main():
     parser.add_argument("revision", type=Path)
     args = parser.parse_args()
     project = args.revision.resolve(strict=True)
+    classroom = (project / "animation/lesson.json").is_file()
+    if classroom:
+        sys.path.insert(0, str(TOOLS.parent / ".agents/skills/sketchboard-slides/scripts"))
+        from lesson_ink import validate_lesson, finish_lesson
+        validate_lesson(project)
     actual = receipt(project)
     if args.action == "seal":
         manifest = project / "review-manifest.json"
@@ -99,7 +104,9 @@ def main():
                 "svg_to_pptx.py", project, "--quick-generate", "--with-notes",
                 "--conversion-trace", "--output", staged,
             )
-            if (project / "animations.json").is_file():
+            if classroom:
+                finish_lesson(project, staged)
+            elif (project / "animations.json").is_file():
                 skill_scripts = TOOLS.parent / ".agents/skills/sketchboard-slides/scripts"
                 sys.path.insert(0, str(skill_scripts))
                 from finish_native_ink import finish_native_ink

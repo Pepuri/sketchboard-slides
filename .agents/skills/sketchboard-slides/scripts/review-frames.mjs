@@ -62,6 +62,21 @@ async function inspectPackage(page) {
 
 // These are the two local review-template.html formats. A chapter ends just before the next seek point.
 function samplePlan(includeMotion) {
+  if (window.lessonQC) {
+    const state = window.lessonQC.state();
+    const data = JSON.parse(document.querySelector('#lesson').textContent);
+    return data.versions[state.versionIndex].pages.map(({beats},i) => {
+      let max=0;
+      const moves=beats.map(b=>{
+        const start=max;
+        max+=b.duration;
+        const line=b.cues.find(c=>c.fx!=='fade' && c.dur>110) ?? b.cues[0];
+        return [start,start+line.at+Math.floor(line.dur/2),max];
+      });
+      return {page:i+1,fps:1000,max,end:max,sample:Math.round(beats[0].duration*.28),
+        moves:includeMotion?moves:[]};
+    });
+  }
   const pages = document.querySelector('script#slides');
   const source = pages || document.querySelector('script#data');
   if (!source) throw Error('Unsupported player. Inspect this preview directly in a browser.');
@@ -169,13 +184,14 @@ try {
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.goto(pathToFileURL(html).href);
+  const classroom = !!await page.locator('script#lesson').count();
   const paginated = !!await page.locator('script#slides').count();
   const plan = await page.evaluate(samplePlan, !!values.motion);
   const packageWarnings = paginated ? await inspectPackage(page) : null;
-  const buttons = page.locator('nav button');
+  const buttons = page.locator(classroom?'#pages button':'nav button');
   assert.ok(plan.length && plan.length === await buttons.count(), 'Check chapter/page navigation');
   const slider = page.locator(paginated ? '#time' : '#seek');
-  const stage = page.locator(paginated ? '#stage' : 'figure');
+  const stage = page.locator(paginated || classroom ? '#stage' : 'figure');
   const shots = [];
   const sizes = [{ width: 1280, height: 900 }];
   if (values.mobile) sizes.push({ width: 390, height: 844 });
@@ -200,7 +216,7 @@ try {
         const target = size.width === 390 ? page : stage;
         await target.screenshot({ path: path.join(out, file), ...(target === page ? { fullPage: true } : {}) });
         assert.equal(Number(await slider.inputValue()), frame, 'Player did not stop at ' + frame);
-        assert.equal(await buttons.nth(item.page - 1).getAttribute('aria-current'), 'true', 'Wrong page selected');
+        assert.equal(await buttons.nth(item.page - 1).getAttribute(classroom ? 'aria-pressed' : 'aria-current'), 'true', 'Wrong page selected');
         shots.push({ file, page: item.page, frame, seconds: +(frame / item.fps).toFixed(3), ...details });
       }
     }

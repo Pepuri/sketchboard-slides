@@ -1,6 +1,6 @@
 ---
 name: sketchboard-slides
-description: Create, revise, or review technical lessons with editable Excalidraw scenes, Excalimate animation, and local browser previews. Use for Formal presentations, Hybrid training with printed titles and handwritten diagrams, full Sketch whiteboards, reference-led visual storytelling, animated architecture and approval-gated editable PowerPoint release.
+description: Create, revise, or review technical lessons with editable Excalidraw scenes, Excalimate animation, and local browser previews. Use for Formal presentations, Hybrid training with printed titles and handwritten diagrams, full Sketch whiteboards, reference-led visual storytelling, click-driven handwriting, animated architecture and approval-gated editable PowerPoint release.
 ---
 
 # Sketchboard Slides
@@ -15,6 +15,8 @@ Start with the requested deliverable and any existing revision. A storyboard, cr
 - Before drawing, read [visual modes](references/visual-modes.md). Honor the requested mode or template first. Choose **Hybrid** for a mix of formal lettering and hand-drawn teaching, **Formal** for conventional slides, or **Sketch** for a full whiteboard. For an existing course inspect the actual title, body, diagram and annotation styles before assigning roles. With no style cue, use Hybrid for instructor-led training and Sketch for whiteboards. Create variants only when a comparison is useful or requested. For live drawing or a continuous lesson, also read [whiteboard direction](references/whiteboard.md).
 
 ## Build and check
+
+For paginated teaching, default to [instructor-led ink](references/instructor-led.md). Put a `lesson` plan on each page. Each click traces a meaningful part of the illustration, adds color, then writes the annotation and pauses. Keep printed content restrained. Use the same click timings, directional strokes, measured editable text and click-local audio in HTML and PowerPoint. Verify partial drawing, visible writing speed and silent holds in both. Use the continuous player for camera work or requested autoplay.
 
 Use [workflow](references/workflow.md) for checkout discovery, Windows fonts, authoring and release inputs. Keep an editable scene, timed Excalimate project and browser player together per revision. Preserve the supplied master and layout. Default to 16:9. Hybrid and Sketch use recorded pen sound during visible drawing unless silence is requested. Formal pages start silent.
 

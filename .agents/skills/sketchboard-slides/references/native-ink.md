@@ -1,8 +1,12 @@
 # Native PowerPoint ink
 
+Use [instructor-led ink](instructor-led.md) by default for a classroom deck. Its release route uses `animation/lesson.json` with one clock per click. The slide-entry timings in the last section apply only to earlier continuous revisions.
+
 Use actual PowerPoint text boxes for headings, captions and labels. Preserve the original draw order for stacked shapes. Use a separate native stroke for a handwritten underline. Embed the approved recorded WAV for audible Hybrid and Sketch pages.
 
 For Hybrid, preserve the first two entries of every sealed SVG text label's font stack as its Latin and East Asian typefaces. The [native finisher](../scripts/finish_native_ink.py) matches `label-*` IDs to converted shape names and maps the browser's Nanum Pen Script to the Windows family Nanum Pen. This also applies to conventional pages within a Hybrid deck. Keep repeated words independently identifiable. Resolve missing, duplicated or non-editable matches before delivery. The converter may use different fonts before finishing. Run `scripts/test_hybrid_fonts.py` with the project Python to test the mapping on synthetic XML. Verify an approved deck in PowerPoint separately.
+
+## Continuous slide-entry playback
 
 Before sealing, match the ordered SVG names to the slide keys in `animations.json`. For each native ink page the finisher expects every animated group to have a unique ID like `ink-0004-left` ending in `left`, `right`, `up`, `down` or `fade`. Mixed or legacy `step-*` groups skip the ink pass, including audio. Verify `media/<page-stem>-pen.wav` matches the reviewed audio for each audible page. The checkout's `examples/duplicate-orders/revisions/v10/`, when present, illustrates this input format. The v6 browser example predates it.
 

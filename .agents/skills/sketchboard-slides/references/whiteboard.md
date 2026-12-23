@@ -1,5 +1,7 @@
 # Whiteboard explainers
 
+For a paginated presentation, start with [instructor-led ink](instructor-led.md). Carry the same drawing order, text speed and sound into PowerPoint. For continuous whiteboard playback follow the timing guidance below.
+
 ## Write visual beats
 
 Plan the sequence using [visual storytelling and direction](visual-storytelling.md). Create original drawings for this topic. For each beat decide what the learner wonders, which object changes, what to infer and what must stay visible. Start at the event. In a retry lesson the shopper taps once, the receipt appears, the response goes missing and the same request returns. The learner can distinguish two attempts from two committed orders by watching the receipt IDs.

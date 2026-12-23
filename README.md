@@ -37,6 +37,12 @@ In Hybrid, a question at the top of the page stays printed. A question next to a
 
 [See the role mapping](.agents/skills/sketchboard-slides/references/workflow.md#mix-print-and-handwriting) and the [three-page comparison source](examples/lettering-modes/storyboard.mjs). After setup, run `node examples/fabric/build-review.mjs v1 lettering-modes` to see one scene in all three modes. Use a new revision number for later builds.
 
+## Instructor-led playback
+
+For a classroom deck the skill uses one click per teaching step. Outlines grow along the pen path, colors follow and editable handwritten labels reveal from the left. The instructor can pause between steps. The offline HTML player and native PowerPoint use the same visual cues and embedded pen audio. Formal pages stay silent.
+
+Try the [library lesson](examples/click-lesson/storyboard.mjs) with `node examples/fabric/build-review.mjs v1 click-lesson` after setup. See [instructor-led ink](.agents/skills/sketchboard-slides/references/instructor-led.md) for the action format and playback checks.
+
 ## Visual storytelling and motion
 
 The [direction guide](.agents/skills/sketchboard-slides/references/visual-storytelling.md) shows how to study an entire reference video, inspect a specific transition and turn the findings into an original shot sheet. Carry a recognizable object from the opening question through a visible exception and its resolution.

@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sketchboard</title>
+<style>
+:root{color-scheme:light;--navy:#192f48;--muted:#526679;--green:#00786e;--line:#d9e3e9}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#f2f5f8;color:var(--navy);font:15px "Malgun Gothic","Apple SD Gothic Neo",Arial,sans-serif}
+main{width:min(1490px,calc(100vw - 52px),calc((100vh - 168px)*16/9));width:min(1490px,calc(100vw - 52px),calc((100dvh - 168px)*16/9));min-width:270px;margin:16px auto}
+header,footer{letter-spacing:-.035em}
+header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center;min-height:42px;margin-bottom:14px}
+h1{font-size:18px;letter-spacing:-.046em;margin:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+header:has(#modes[hidden]) h1{grid-column:1/3}
+button,input{font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer;accent-color:var(--green);touch-action:manipulation;margin:0}
+button{border:0;background:transparent;min-height:37px;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;padding:0 12px;border-radius:8px;font-weight:600}
+button:not(:disabled):hover{background:#e0e9ed}
+button:disabled{cursor:default;opacity:.38}
+:focus-visible{outline:3px solid #198e98;outline-offset:2px}
+nav{display:flex;gap:3px;align-items:center}
+#modes{background:#e5ebf0;color:var(--muted);border-radius:11px;padding:4px}
+#modes button{min-height:35px;min-width:78px}
+#modes [aria-pressed=true]{color:white;background:var(--navy);box-shadow:0 1px 3px #162a4933}
+#pages{justify-self:end;max-width:100%;overflow-x:auto;padding:3px;scrollbar-width:thin;grid-column:3;color:var(--muted)}
+#pages button{min-height:34px;padding:0 11px}
+#pages [aria-pressed=true]{background:#d9ece9;color:#00675e}
+#stage{position:relative;aspect-ratio:16/9;overflow:hidden;background:white;border-radius:4px;box-shadow:0 0 0 1px #1b334f1a,0 7px 23px #223c5411;touch-action:manipulation;cursor:pointer;user-select:none}
+#stage>svg{display:block;width:100%;height:100%}
+footer{display:flex;align-items:center;font-size:14px;gap:9px;min-height:46px;margin-top:13px}
+footer svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round;flex-shrink:0}
+#play{min-width:114px;background:var(--green);color:white;min-height:41px}
+#play:hover{background:#00635b}
+#play svg{stroke:none;fill:currentColor}
+#play[data-running=true] .play,#play[data-running=false] .pause,#sound[aria-pressed=false] .on,#sound[aria-pressed=true] .off{display:none}
+#auto,#full{box-shadow:inset 0 0 0 1px #c9d6df;background:#fff}
+#auto[aria-pressed=true]{background:#d9ece9;color:#00675e;box-shadow:inset 0 0 0 1px #aed1ce}
+#restart,#sound{width:36px;padding:0;flex:none}
+#timeline{display:flex;align-items:center;gap:12px;flex:1;min-width:0;margin:0 6px}
+#beat{white-space:nowrap;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+#rail{position:relative;flex:1;min-width:25px;display:flex;align-items:center}
+#seek{appearance:none;width:100%;height:30px;background:transparent}
+#seek::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:linear-gradient(to right,var(--green) var(--progress),#cddae1 var(--progress))}
+#seek::-webkit-slider-thumb{appearance:none;width:14px;height:14px;margin-top:-4.5px;border:2px solid white;background:var(--green);border-radius:50%;box-shadow:0 0 0 1px #00786e44}
+#ticks{position:absolute;inset:0 7px;pointer-events:none}
+#ticks i{position:absolute;top:calc(50% + 6px);height:4px;border-left:1px solid #748da3}
+#elapsed{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:920px),(max-height:635px){
+#elapsed{display:none}footer,#timeline{gap:6px}
+#modes button{min-width:59px}button{padding:0 9px}#play{min-width:100px}
+}
+@media(max-width:725px),(max-height:550px){
+main{width:min(calc(100vw - 24px),calc((100dvh - 222px)*16/9))}
+header{grid-template-columns:auto minmax(0,1fr);gap:10px;margin-bottom:10px}
+h1{grid-column:1/-1;font-size:17px}
+#modes{justify-self:start;padding:3px}
+#modes button,#pages button{min-width:0;min-height:34px;padding:0 10px;font-size:14px}
+#pages{grid-column:2}
+footer{display:grid;grid-template-columns:1fr 1fr auto auto auto;gap:6px;margin-top:8px}
+#timeline{grid-row:1;grid-column:1/-1;gap:10px;margin:0 1px}
+#elapsed{display:inline}#full svg,#auto svg{display:none}
+#play,#auto,#full{min-width:0;font-size:13px;padding:0 9px}
+#play{min-height:38px}#restart,#sound{width:30px}
+}
+@media(max-width:395px){
+#modes button,#pages button{padding:0 7px;font-size:13px}
+#play,#auto,#full{font-size:12px;padding:0 6px;gap:4px}
+#play svg{width:14px}footer{gap:4px}
+}
+@media(orientation:landscape) and (max-height:550px){
+main{width:min(calc(100vw - 20px),calc((100dvh - 99px)*16/9));margin:6px auto}
+header{min-height:32px;margin-bottom:5px}
+h1,#elapsed{display:none}
+#modes button,#pages button,#play,#auto,#full,#sound,#restart{min-height:28px;font-size:12px;padding:0 7px}
+#play{min-width:70px}footer{display:flex;min-height:32px;gap:5px;margin-top:6px}
+#beat{font-size:11px}#timeline{gap:6px}
+}
+@media(orientation:landscape) and (max-height:375px){
+#beat,#play svg{display:none}#play{min-width:55px}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="title"></h1>
+    <nav id="modes"></nav>
+    <nav id="pages"></nav>
+  </header>
+  <section id="stage" tabindex="0" role="button"></section>
+  <footer>
+    <button id="play" data-running="false" aria-keyshortcuts="Space ArrowRight">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M6 3 21 12 6 21Z"/><path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+      <span id="action"></span>
+    </button>
+    <button id="auto" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5 13 12 3 19Z M13 5 22 12 13 19Z"/></svg>
+      <span id="continuous"></span>
+    </button>
+    <div id="timeline">
+      <span id="beat" aria-live="polite"></span>
+      <div id="rail">
+        <input id="seek" type="range" min="0" step="1">
+        <span id="ticks" aria-hidden="true"></span>
+      </div>
+      <output id="elapsed" aria-live="off"></output>
+    </div>
+    <button id="restart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/></svg></button>
+    <button id="sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4l5-4v14l-5-4H2Z"/><path class="on" d="M15 8q4 4 0 8M18 5q7 7 0 14"/><path class="off" d="m15 9 6 6m0-6-6 6"/></svg></button>
+    <button id="full"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m8 12 3 3 5-6"/></svg><span id="result"></span></button>
+  </footer>
+</main>
+<script type="application/json" id="lesson">__LESSON_DATA__</script>
+<script>
+'use strict';
+(() => {
+ const $ = id => document.getElementById(id);
+ const data = JSON.parse($('lesson').textContent);
+ const versions = data.versions;
+ const en = data.lang === 'en';
+ const word = (ko, english) => en ? english : ko;
+ const localized = en ? {formal:'Formal',hybrid:'Hybrid',sketch:'Sketch'} : {formal:'포멀',hybrid:'혼합',sketch:'스케치'};
+ const nameButton = (node, text) => {
+   node.title = text;
+   node.setAttribute('aria-label', text);
+ };
+ document.documentElement.lang = en ? 'en' : 'ko';
+ document.title = $('title').textContent = data.title;
+ $('modes').setAttribute('aria-label',word('표현 방식','Visual style'));
+ $('pages').setAttribute('aria-label',word('쪽 선택','Choose page'));
+ $('modes').hidden = versions.length === 1;
+ $('continuous').textContent = word('연속 재생','Play all');
+ $('result').textContent = word('완성 화면','Result');
+ nameButton($('restart'),word('현재 페이지 처음으로','Restart this page'));
+ nameButton($('seek'),word('현재 쪽의 재생 위치','Page timeline'));
+ const button = (parent,id,text,handler) => {
+   const b = document.createElement('button');
+   b.id = id;
+   b.textContent = text;
+   b.addEventListener('click',handler);
+   parent.append(b);
+   return b;
+ };
+ let version = Math.max(0, versions.findIndex(v => v.mode === 'hybrid'));
+ let page = 0, beat = 0, ms = 0, playing = false, auto = false, muted = false;
+ let raf = 0, offsets = [], duration = 0, active = [];
+ // Decode the page's embedded pen sounds ahead of time. The audio clock
+ // and the drawing share one origin, including after a mid-beat resume.
+ const buffers = new WeakMap();
+ let decoder, context, gain, source, audioTime = 0, playId = 0;
+ function prepareSound(b){
+   if (!b.audio || buffers.has(b) || !window.OfflineAudioContext) return;
+   try {
+     decoder ||= new OfflineAudioContext(1,1,44100);
+     const raw = atob(b.audio.slice(b.audio.indexOf(',')+1));
+     const bytes = new Uint8Array(raw.length);
+     for (let i=0;i<raw.length;i++) bytes[i] = raw.charCodeAt(i);
+     buffers.set(b,decoder.decodeAudioData(bytes.buffer).catch(() => null));
+   } catch { buffers.set(b,null); }
+ }
+ async function startSound(b,offset,id){
+   if (!buffers.get(b) || !window.AudioContext) return null;
+   try {
+     if (!context) {
+       context = new AudioContext({latencyHint:'interactive'});
+       gain = context.createGain();
+       gain.connect(context.destination);
+     }
+     // An unavailable audio device must never block the presentation.
+     const [buffer] = await Promise.race([
+       Promise.all([buffers.get(b),context.resume()]),
+       new Promise(resolve => setTimeout(() => resolve([]),350))
+     ]);
+     if (id !== playId || !buffer || offset/1000 >= buffer.duration) return null;
+     gain.gain.value = muted ? 0 : 1;
+     source = context.createBufferSource();
+     source.buffer = buffer;
+     source.connect(gain);
+     const origin = context.currentTime;
+     source.start(origin,offset/1000);
+     audioTime = offset/1000;
+     return origin;
+   } catch { return null; }
+ }
+ const stage = $('stage'), seek = $('seek');
+ const current = () => versions[version].pages[page];
+ const segment = () => current().beats[beat];
+ const endOfPage = () => beat === current().beats.length-1 && ms >= segment().duration;
+ const lastPage = () => page === versions[version].pages.length-1;
+ const clamp = (x,a,b) => Math.min(b,Math.max(a,x));
+ const timeline = () => offsets[beat]+ms;
+ const seconds = value => (value/1000).toFixed(1)+word('초','s');
+ const marker = () => word((beat+1)+' / '+current().beats.length+' 단계','Step '+(beat+1)+' / '+current().beats.length);
+ const strokeBox = CSS.supports('clip-path','inset(0) stroke-box');
+ const tabButtons = versions.map((item,i) =>
+   button($('modes'),item.mode,localized[item.mode],() => switchMode(i)));
+ function updateControls(){
+   $('play').dataset.running = String(playing);
+   const label = playing ? word('일시정지','Pause') :
+     endOfPage() ? lastPage() ? word('다시 보기','Replay') : word('다음 쪽','Next page') :
+     ms >= segment().duration ? word('다음 단계','Next step') :
+     ms > 0 ? word('이어보기','Resume') : word('단계 재생','Play step');
+   $('action').textContent = label;
+   $('play').title = label + word(' (스페이스 / →)',' (Space / →)');
+   stage.setAttribute('aria-label',current().title + ' · ' + label);
+   $('auto').setAttribute('aria-pressed',String(playing && auto));
+   $('continuous').textContent = playing && auto ? word('일시정지','Pause all') : word('연속 재생','Play all');
+   const sound = $('sound');
+   sound.disabled = !current().beats.some(b => b.audio);
+   sound.setAttribute('aria-pressed',String(!sound.disabled && !muted));
+   nameButton(sound,sound.disabled ? word('무음 페이지','Silent page') :
+     muted ? word('펜 소리 켜기','Enable pen sound') : word('펜 소리 끄기','Mute pen sound'));
+   $('beat').textContent = marker();
+ }
+ function render(){
+   const elapsed = timeline();
+   for (const item of active) {
+     const progress = item.beatIndex > beat || (item.beatIndex === beat && ms === 0) || elapsed < item.start ? 0 : item.fx === 'appear' || item.dur <= 0 ? 1 :
+       clamp((elapsed-item.start)/item.dur,0,1);
+     if (progress === item.progress) continue;
+     item.progress = progress;
+     const style = item.element.style;
+     style.visibility = progress === 0 ? 'hidden' : item.visibility;
+     if (item.fx === 'fade') {
+       style.opacity = progress < 1 ? String(item.alpha*progress) : item.opacity;
+     } else if (item.fx !== 'appear') {
+       if (progress === 0 || progress === 1) style.clipPath = item.clip;
+       else {
+         const remaining = ((1-progress)*100).toFixed(4)+'%';
+         const inset = {left:'0 '+remaining+' 0 0',right:'0 0 0 '+remaining,
+           up:'0 0 '+remaining+' 0',down:remaining+' 0 0 0'}[item.fx];
+         style.clipPath = 'inset('+inset+') '+item.box;
+       }
+     }
+   }
+   seek.value = String(Math.round(elapsed));
+   seek.style.setProperty('--progress',100*elapsed/duration+'%');
+   $('elapsed').value = seconds(elapsed)+' / '+seconds(duration);
+   seek.setAttribute('aria-valuetext',marker()+' · '+$('elapsed').value);
+ }
+ function halt(){
+   cancelAnimationFrame(raf);
+   playId++;
+   if (source) { source.stop(); source.disconnect(); source = null; }
+   playing = auto = false;
+ }
+ function setPosition(index,time){
+   beat = clamp(index,0,current().beats.length-1);
+   ms = clamp(time,0,segment().duration);
+   audioTime = segment().audio ? ms/1000 : 0;
+   render();
+   updateControls();
+ }
+ function loadPage(index,firstBeat=0,fraction=0){
+   halt();
+   page = clamp(index,0,versions[version].pages.length-1);
+   const info = current();
+   stage.innerHTML = info.svg;
+   const svg = stage.querySelector('svg');
+   const shapes = new Map([...svg.querySelectorAll('[id]')].map(el => [el.id,el]));
+   offsets = [];
+   duration = 0;
+   active = [];
+   for (const b of info.beats) {
+     prepareSound(b);
+     offsets.push(duration);
+     for (const c of b.cues) {
+       const element = shapes.get(c.id);
+       if (!element) throw new Error('Missing cue target '+c.id);
+       const {opacity,clipPath,visibility} = element.style;
+       const isLine = /^(line|path|polyline|polygon|g)$/i.test(element.localName);
+       active.push({element,beatIndex:offsets.length-1,fx:c.fx,dur:c.dur,start:duration+c.at,
+         progress:-1,alpha:parseFloat(opacity || element.getAttribute('opacity') || '1'),
+         opacity,clip:clipPath,visibility,box:isLine && strokeBox ? 'stroke-box' : 'fill-box'});
+     }
+     duration += b.duration;
+   }
+   seek.max = String(duration);
+   $('ticks').replaceChildren(...offsets.slice(1).map(n => {
+     const tick = document.createElement('i');
+     tick.style.left = 100*n/duration+'%';
+     return tick;
+   }));
+   tabButtons.forEach((b,i) => b.setAttribute('aria-pressed',String(i === version)));
+   const nav = $('pages');
+   const pages = versions[version].pages;
+   if (nav.children.length !== pages.length) {
+     nav.replaceChildren();
+     pages.forEach((_,i) => button(nav,'page'+(i+1),word((i+1)+'쪽','Page '+(i+1)),()=>loadPage(i)));
+   }
+   [...nav.children].forEach((b,i) => b.setAttribute('aria-pressed',String(i === page)));
+   const selected = nav.children[page];
+   nav.scrollLeft = selected.offsetLeft - nav.offsetLeft - (nav.clientWidth-selected.offsetWidth)/2;
+   const target = clamp(firstBeat,0,info.beats.length-1);
+   setPosition(target,info.beats[target].duration*fraction);
+ }
+ function switchMode(index){
+   const progress = ms/segment().duration;
+   version = index;
+   loadPage(page,beat,progress);
+ }
+ function jump(p,b,time){
+   halt();
+   if (p !== page) loadPage(p);
+   setPosition(b,time);
+   return state();
+ }
+ function play(continuous){
+   if (playing && (!continuous || auto)) {
+     halt();
+     updateControls();
+     return;
+   }
+   if (playing) {
+     auto = true;
+     updateControls();
+     return;
+   }
+   if (endOfPage()) {
+     const again = lastPage();
+     loadPage(again ? 0 : page+1);
+     if (!continuous && !again) return;
+   } else if (ms >= segment().duration) setPosition(beat+1,0);
+   playing = true;
+   auto = continuous;
+   const b = segment();
+   const offset = ms, id = ++playId;
+   updateControls();
+   let origin = null, started;
+   function step(now){
+     if (!playing || id !== playId) return;
+     if (origin !== null && context.state !== 'running') {
+       source.stop();
+       source.disconnect();
+       source = origin = null;
+       started = now-(ms-offset);
+     }
+     const elapsed = origin === null ? now-started : (context.currentTime-origin)*1000;
+     ms = Math.min(b.duration,offset+Math.max(0,elapsed));
+     if (source) audioTime = Math.min(ms/1000,source.buffer.duration);
+     render();
+     if (ms < b.duration) raf = requestAnimationFrame(step);
+     else {
+       const keepGoing = auto && !(endOfPage() && lastPage());
+       halt();
+       updateControls();
+       if (keepGoing) play(true);
+     }
+   }
+   function begin(start){
+     if (id !== playId) return;
+     origin = start;
+     started = performance.now();
+     raf = requestAnimationFrame(step);
+   }
+   if (buffers.get(b)) startSound(b,offset,id).then(begin);
+   else begin(null);
+ }
+ function state(){
+   return {mode:versions[version].mode,versionIndex:version,pageIndex:page,beatIndex:beat,
+     page,beat,ms,time:ms,playing,auto,muted,duration:segment().duration,
+     pageMs:timeline(),pageDuration:duration,beats:current().beats.length,audioTime};
+ }
+ $('play').onclick = stage.onclick = () => play(false);
+ $('auto').onclick = () => play(true);
+ $('full').onclick = () => {
+   const index = current().beats.length-1;
+   jump(page,index,current().beats[index].duration);
+ };
+ $('restart').onclick = () => jump(page,0,0);
+ $('sound').onclick = () => {
+   muted = !muted;
+   if (gain) gain.gain.value = muted ? 0 : 1;
+   updateControls();
+ };
+ seek.oninput = () => {
+   const value = Number(seek.value);
+   const index = Math.max(0,offsets.findLastIndex(t => t <= value));
+   jump(page,index,value-offsets[index]);
+ };
+ document.addEventListener('keydown',event => {
+   if (event.ctrlKey || event.altKey || event.metaKey || event.target === seek) return;
+   const advance = event.key === 'ArrowRight' || event.code === 'Space' ||
+     (event.key === 'Enter' && event.target === stage);
+   if (advance || event.key === 'ArrowLeft') {
+     event.preventDefault();
+     if (event.repeat) return;
+     if (advance) play(false);
+     else if (ms > 0 || beat > 0) jump(page,ms > 0 ? beat : beat-1,0);
+     else if (page > 0) loadPage(page-1,versions[version].pages[page-1].beats.length-1,1);
+   }
+ });
+ loadPage(0);
+ window.lessonQC = Object.freeze({seek:jump,state});
+})();
+</script>
+</body>
+</html>

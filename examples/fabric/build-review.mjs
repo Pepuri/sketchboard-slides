@@ -1,3 +1,4 @@
+import {prepareLesson, classroomBoard} from '../../.agents/skills/sketchboard-slides/scripts/lesson-board.mjs';
 import {lettering, pageMode} from '../../.agents/skills/sketchboard-slides/scripts/lettering.mjs';
 import {cameraTrack, verifyCamera, objectTrack} from '../../.agents/skills/sketchboard-slides/scripts/camera-track.mjs';
 import {planStroke} from '../../.agents/skills/sketchboard-slides/scripts/native-ink.mjs';
@@ -29,6 +30,9 @@ const example = path.join(root, 'examples', topic);
 const { default: storyboard, mode = 'sketch', language = 'ko', reviewTitle = 'Microsoft Fabric 시각 초안' } =
   await import(pathToFileURL(path.join(example, 'storyboard.mjs')).href);
 for (const page of storyboard) pageMode(mode, page.mode);
+const classroom = storyboard.some(s => s.lesson);
+if(classroom) assert.ok(storyboard.every(s => s.lesson?.length), 'Provide a lesson plan for every page');
+const lessonPages = [];
 let activeMode = mode;
 if (process.platform === 'win32') {
   execFileSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
@@ -115,7 +119,8 @@ const powerPointMotion = { version: 1, slides: {} };
 await client.connect(transport);
 try {
   const { tools } = await client.listTools();
-  for (const spec of storyboard) {
+  for (const input of storyboard) {
+    const spec = classroom ? prepareLesson(input) : input;
     activeMode = pageMode(mode, spec.mode);
     const ink = activeMode !== 'formal';
     const clipEnd = spec.clipEnd ?? 6500;
@@ -216,7 +221,11 @@ try {
         }])),
     };
     let releaseSvg=pptSvg;
-    if(ink){
+    if(classroom) {
+      const {svg,plan} = classroomBoard(spec,targets,activeMode,draw);
+      releaseSvg = svgOpen + background + svg + '</svg>';
+      lessonPages.push(plan);
+    } else if(ink){
       const nodes=[], cues=[];
       function insert(markup, start, duration, edge){
         if(!start){nodes.push(markup);return;}
@@ -286,7 +295,7 @@ try {
     if (spec.shots != null) verifyCamera(spec.shots, frames);
     if (spec.zoom) assert.ok(frames.some(([camera]) => camera[2] < 1280));
     let audioData;
-    if (ink) {
+    if (ink && !classroom) {
       await mkdir(path.join(dest,'media'),{recursive:true});
       const wav=penTrack(frames,targets);
       audioData='data:audio/wav;base64,'+wav.toString('base64');
@@ -303,6 +312,12 @@ try {
 } finally {
   await client.close();
 }
+if (classroom) {
+  assert.deepEqual(storyboard.map(s=>s.key), storyboard.map(s=>s.key).sort(), 'Keep SVGs in lecture order');
+  await writeFile(path.join(dest,'animation','lesson.json'),json({title:reviewTitle,lang:language,pages:lessonPages}));
+  const python = path.join(root,'.tools','ppt-venv',process.platform==='win32'?'Scripts/python.exe':'bin/python');
+  execFileSync(python,[path.join(root,'.agents/skills/sketchboard-slides/scripts/lesson_ink.py'),dest],{stdio:'inherit'});
+} else {
 const wrapper = await readFile(new URL('./review-template.html', import.meta.url), 'utf8');
 let template=wrapper;
 if(mode!=='formal'){
@@ -319,3 +334,4 @@ const html = template.replaceAll('Microsoft Fabric 시각 초안', () => xml(rev
 await writeFile(path.join(dest, 'review.html'), html);
 await writeFile(path.join(dest, 'animations.json'), json(powerPointMotion));
 console.log(`${review}: ${slides.length} scenes; review SHA-256 ${createHash('sha256').update(html).digest('hex')}`);
+}
